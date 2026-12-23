@@ -70,6 +70,16 @@ img { display: block; max-width: 100%; }
 
 .dark { background: #000; color: #fff; }
 .dark .section-title { color: #fff; }
+.experience-list { display: grid; gap: 24px; }
+.experience-card { display: grid; grid-template-columns: 48px 1fr auto; gap: 26px; align-items: start; border: 1px solid var(--muted); border-radius: 10px; padding: 28px 32px; }
+.experience-card.featured { background: #27272a; border-color: #27272a; }
+.experience-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #fff; border-radius: 50%; font-weight: 800; }
+.experience-card h3 { margin: 3px 0 10px; font-size: 19px; line-height: 1.4; }
+.experience-card h3 small { margin-left: 8px; color: #a1a1aa; font-size: 13px; font-weight: 500; }
+.experience-card p { margin: 0; color: #d4d4d8; font-size: 14.5px; line-height: 1.65; }
+.experience-card ul { margin: 12px 0 0; padding-left: 19px; color: #d4d4d8; font-size: 14px; line-height: 1.65; }
+.experience-card li + li { margin-top: 5px; }
+.experience-card time { white-space: nowrap; color: #a1a1aa; font-size: 13px; line-height: 1.6; }
 
 .project-list { display: grid; gap: 74px; }
 .project { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
@@ -225,6 +235,13 @@ body.community-modal-open { overflow: hidden; }
   .socials { gap: 12px; }
   .socials > a, .socials > button { width: 48px; height: 48px; }
   .section-title { margin-bottom: 34px; font-size: 36px; }
+  .experience-card { grid-template-columns: 38px 1fr; padding: 22px 18px; gap: 14px; }
+  .experience-mark { width: 36px; height: 36px; }
+  .experience-card h3 { font-size: 17px; }
+  .experience-card p { font-size: 14px; }
+  .experience-card h3 small { display: block; margin: 3px 0 0; }
+  .experience-card ul { font-size: 13px; padding-left: 17px; }
+  .experience-card time { grid-column: 2; }
   .project-list { gap: 58px; }
   .project-no { font-size: 38px; }
   .project h3 { font-size: 25px; }
@@ -636,11 +653,45 @@ body::before {
   transform: rotate(-1deg);
 }
 #skills .section-title { transform: rotate(1deg); }
+#experience .section-title { background: var(--pink); }
 #projects .section-title { background: var(--orange); transform: rotate(1.2deg); }
 #testimonials .section-title { background: #c7d4ff; }
 
+#experience {
+  background-color: var(--paper);
+  background-image: none;
+}
+
 .dark { background: transparent; color: var(--ink); }
 .dark .section-title { color: var(--ink); }
+.experience-list { gap: 30px; }
+.experience-card {
+  --accent: #b72561;
+  border: 2px solid transparent;
+  border-radius: 30px;
+  padding: 31px 34px;
+  background: #f2f0ee;
+  color: #161a26;
+  transition: box-shadow .25s ease;
+}
+.experience-card:hover { box-shadow: 0 12px 28px -12px #41333335; }
+.experience-mark {
+  border: 1px solid #f2bfd0;
+  background: #fff4f8;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+.experience-card h3 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.experience-card h3 small { color: var(--accent); font-family: var(--mono); }
+.experience-card p, .experience-card ul { color: #4c5160; }
+.experience-card li::marker { color: #c8467d; }
+.experience-card time {
+  color: var(--accent);
+  background: #fff4f8;
+  border-radius: 99px;
+  box-shadow: 0 0 0 5px #fff4f8;
+}
+
 .project-list { gap: 56px; }
 .project {
   padding: 38px;
@@ -773,6 +824,9 @@ body::before {
   .hero-art { padding: 10px; box-shadow: 8px 9px 0 var(--mint); }
   .hero-art img { max-height: 470px; }
   .section-title { margin-bottom: 44px; padding: 7px 13px 9px; font-size: 31px; }
+  .experience-list { gap: 24px; }
+  .experience-card { grid-template-columns: 38px 1fr; padding: 24px 19px; border-radius: 24px; }
+  .experience-card time { grid-column: 2; white-space: normal; background: transparent; box-shadow: none; }
   .project { padding: 20px; box-shadow: 6px 7px 0 var(--ink); }
   .project-list { gap: 44px; }
   .project-no { font-size: 25px; }
@@ -2277,10 +2331,10 @@ body::before {
 }
 
 
-/* Shared portfolio cards */
+/* Shared project and skill cards */
 .nav a[href="#resources"] { white-space: nowrap; letter-spacing: 0; }
-:is(#resources, #skills, #experience) { padding-block: clamp(60px, 8vh, 100px); }
-:is(#resources, #skills, #experience) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
+:is(#resources, #skills) { padding-block: clamp(60px, 8vh, 100px); }
+:is(#resources, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
 
 :is(#resources, #skills) .container { width: min(1480px, 100% - 64px); }
 .resource-list {
@@ -2288,7 +2342,7 @@ body::before {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(18px, 1.7vw, 28px);
 }
-:is(.resource-card, .skill-card, .experience-card) {
+:is(.resource-card, .skill-card) {
   --accent: #b72561;
   container-type: inline-size;
   font-family: system-ui, sans-serif;
@@ -2321,7 +2375,7 @@ body::before {
 }
 .resource-cover img + img { opacity: 0; transition: opacity .32s ease; }
 .resource-preview h3 { margin: 16px 0 0; font: 750 21px/1.3 system-ui, sans-serif; letter-spacing: -.035em; }
-:is(.resource-card, .skill-card, .experience-card) > p {
+:is(.resource-card, .skill-card) > p {
   margin: 0;
   max-width: 25em;
   text-wrap: balance;
@@ -2367,9 +2421,9 @@ body::before {
   line-height: 1.4;
   transition: background .2s ease, border-color .2s ease;
 }
-:is(.resource-card, .skill-card, .experience-card) :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:is(.resource-card, .skill-card) :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media (hover: hover) {
-  :is(.resource-card, .skill-card, .experience-card):hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px #41333335; }
+  :is(.resource-card, .skill-card):hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px #41333335; }
   .resource-preview:hover img + img { opacity: 1; }
   :is(.story-button, .skill-action):hover { background: #fff4f8; border-color: var(--accent); }
 }
@@ -2405,8 +2459,8 @@ html:has(.resource-story[open]) { overflow: hidden; }
 .resource-story footer p { margin: 6px 0; font-size: 14px; }
 .resource-story small { font-size: 12px; color: #706870; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.resource-card, .skill-card, .experience-card), .resource-cover img + img, :is(.story-button, .skill-action) { transition: none; }
-  :is(.resource-card, .skill-card, .experience-card):hover { transform: none; }
+  :is(.resource-card, .skill-card), .resource-cover img + img, :is(.story-button, .skill-action) { transition: none; }
+  :is(.resource-card, .skill-card):hover { transform: none; }
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   .nav a { min-width: 80px; padding-inline: 10px; }
@@ -2414,12 +2468,12 @@ html:has(.resource-story[open]) { overflow: hidden; }
 @media (max-width: 1259px) {
   :is(#resources, #skills) .container { width: min(860px, 100% - 36px); }
   .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  :is(.resource-card, .skill-card, .experience-card) { padding: 22px; }
+  :is(.resource-card, .skill-card) { padding: 22px; }
 }
 @media (max-width: 700px) {
   .resource-list { grid-template-columns: 1fr; }
   :is(.resource-list, .skill-grid) { max-width: 440px; margin-inline: auto; }
-  :is(.resource-card, .skill-card, .experience-card) { padding: 18px; gap: 12px; border-radius: 24px; }
+  :is(.resource-card, .skill-card) { padding: 18px; gap: 12px; border-radius: 24px; }
   :is(.story-button, .skill-action) { min-height: 40px; }
 }
 
@@ -2440,16 +2494,15 @@ html:has(.resource-story[open]) { overflow: hidden; }
 .skill-card .resource-stats li { padding-inline: 9px; }
 .skill-card .resource-cover { place-items: center; grid-template-rows: minmax(0, 1fr); }
 .skill-card .resource-cover img { width: auto; height: 78%; aspect-ratio: 1; }
-.experience-card .resource-cover img { filter: drop-shadow(0 4px 3px #261c3d1c); }
-.skill-action::after, .experience-card .story-button::after {
+.skill-action::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 30px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.skill-card, .experience-card) .resource-cover img { transition: transform .3s ease; }
-  :is(.skill-card, .experience-card):hover .resource-cover img { transform: scale(1.05) rotate(-3deg); }
+  .skill-card .resource-cover img { transition: transform .3s ease; }
+  .skill-card:hover .resource-cover img { transform: scale(1.05) rotate(-3deg); }
 }
 @media (min-width: 981px) and (max-width: 1259px) {
   #skills .container { width: min(1060px, 100% - 64px); }
@@ -2460,49 +2513,4 @@ html:has(.resource-story[open]) { overflow: hidden; }
 }
 @media (max-width: 700px) {
   .skill-grid { --columns: 1; --gap: 24px; }
-}
-
-#experience .container { width: min(1160px, 100% - 64px); }
-.experience-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 1.7vw, 28px);
-}
-.experience-card { position: relative; }
-.experience-card > p { margin-top: -9px; }
-.experience-card h3 a { position: relative; z-index: 1; }
-.experience-card h3 a:hover { color: var(--accent); }
-.experience-date {
-  margin-top: auto;
-  padding: 4px 11px;
-  border-radius: 99px;
-  background: #fff4f8;
-  color: var(--accent);
-  font-size: 12px;
-  line-height: 1.5;
-}
-.experience-story {
-  width: min(640px, 100% - 32px);
-  padding: 0;
-  overflow: hidden;
-}
-.experience-copy {
-  max-height: 85dvh;
-  padding: clamp(24px, 4vw, 38px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.experience-copy h3 { font-size: clamp(19px, 4vw, 24px); margin: 12px 0 6px; line-height: 1.4; }
-.experience-copy strong { font-size: 14px; }
-.experience-copy ul { padding-left: 1.2em; margin: 0; color: #434650; font-size: 14px; line-height: 1.8; }
-.experience-copy li + li { margin-top: 10px; }
-.experience-copy li::marker { color: var(--accent); }
-@media (max-width: 980px) {
-  #experience .container { width: calc(100% - 36px); }
-  .experience-card { padding: 16px; }
-}
-@media (max-width: 779px) {
-  #experience .container { max-width: 440px; }
-  .experience-list { grid-template-columns: 1fr; gap: 24px; }
-  .experience-card { padding: 18px; }
 }
