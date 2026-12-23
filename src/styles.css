@@ -2508,39 +2508,23 @@ body::before {
 .resource-cover img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
 .resource-cover img + img { opacity: 0; transition: opacity .3s ease; }
 @media (hover: hover) {
-  .resource-cover:hover img + img { opacity: 1; }
+  .resource-card:hover img + img { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .resource-cover img + img { transition: none; }
 }
-.resource-copy { flex: 1; display: flex; flex-direction: column; padding: clamp(20px, 2vw, 28px); }
-.resource-copy h3 { margin: 0 0 12px; font-size: clamp(26px, 2.35vw, 32px); line-height: 1.25; }
-.resource-copy p { margin: 0 0 24px; line-height: 1.75; text-wrap: pretty; }
-.resource-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; }
-.resource-actions .button { min-height: 46px; padding: 10px 14px; letter-spacing: .03em; font-size: 14px; }
-.resource-note { font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-.resource-note:hover { text-decoration-color: var(--pink); }
+.resource-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.resource-card h3 {
+  margin: 0;
+  padding: clamp(15px, 1.6vw, 22px) 8px;
+  text-align: center;
+  font: 700 clamp(17px, 1.8vw, 24px)/1.25 var(--mono);
+  letter-spacing: -.035em;
+}
 @media (min-width: 981px) and (max-width: 1199px) {
   .nav a { min-width: 80px; padding-inline: 10px; }
-  .resource-actions { gap: 10px; }
-  .resource-actions .button { padding-inline: 9px; }
-  .resource-note { font-size: 13px; }
-}
-@media (min-width: 701px) and (max-width: 980px) {
-  .resource-list { grid-template-columns: 1fr; }
-  .resource-card { display: grid; grid-template-columns: 43% 1fr; }
-  .resource-cover { align-content: center; border-bottom: 0; border-right: 2px solid var(--ink); }
-  .resource-cover img { height: 100%; object-fit: cover; }
 }
 @media (max-width: 700px) {
   .resource-list { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
-  .resource-actions { gap: 12px; }
-}
-@media (min-width: 981px) and (max-width: 1040px), (max-width: 360px) {
-  .resource-note span { display: none; }
-}
-@media (max-width: 380px) {
-  .resource-actions { gap: 10px; }
-  .resource-actions .button { padding-inline: 8px; }
-  .resource-note { font-size: 13px; }
+  .resource-card h3 { font-size: 21px; }
 }
