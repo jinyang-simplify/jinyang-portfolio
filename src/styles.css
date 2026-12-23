@@ -652,9 +652,19 @@ body::before {
   font-weight: 500;
   transform: rotate(-1deg);
 }
-#skills .section-title { transform: rotate(1deg); }
+/* One sign size for the four portfolio sections, sized for Vibe Coding Projects. */
+:is(#resources, #skills, #experience, #projects) .section-title {
+  display: grid;
+  place-items: center;
+  width: min(560px, 100vw - 48px);
+  height: clamp(48px, 11vw, 73px);
+  padding: 0 0 .05em;
+  font-size: clamp(20px, 6.6vw, 44px);
+  letter-spacing: -.035em;
+}
+:is(#skills, #projects) .section-title { transform: rotate(1deg); }
 #experience .section-title { background: var(--pink); }
-#projects .section-title { background: var(--orange); transform: rotate(1.2deg); }
+#projects .section-title { background: var(--orange); }
 #testimonials .section-title { background: #c7d4ff; }
 
 #experience {
@@ -2334,7 +2344,7 @@ body::before {
 /* Shared project and skill cards */
 .nav a[href="#resources"] { white-space: nowrap; letter-spacing: 0; }
 :is(#resources, #skills) { padding-block: clamp(60px, 8vh, 100px); }
-:is(#resources, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
+:is(#resources, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); }
 
 :is(#resources, #skills) .container { width: min(1480px, 100% - 64px); }
 .resource-list {
