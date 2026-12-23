@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eeeee6">
+  <meta name="description" content="An illustrated field journal of seaweed cyanotypes, botanical watercolors and lunar photographs. Turn the pages or explore the book in three dimensions.">
+  <title>Field Notes — Field Folio</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/title.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/title-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="volume.css">
+  <link rel="stylesheet" href="inspection.css">
+  <link rel="stylesheet" href="card-pages.css">
+  <link rel="stylesheet" href="cover-collage.css">
+  <link rel="stylesheet" href="front-collage.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="spreads.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="volume.js"></script>
+  <script defer src="orbit.js"></script>
+  <script defer src="inspection.js"></script>
+  <script defer src="card-pages.js"></script>
+</head>
+<body>
+  <template id="pressFragment">
+    <span class="press-cut">
+      <span class="press-issue"><span>FIELD FOLIO</span><span>PROOF NO. 3</span></span>
+      <span class="press-mast">The Field Gazette</span>
+      <span class="press-heading">At the waterline</span>
+      <span class="press-landscape" role="img" aria-label="Printed detail of a mountain and lake from the folio’s postage stamp"></span>
+      <span class="press-columns">
+        <span>On the ridge the ink gathers in slanting cuts. Follow them down through the pines to the foot of the hill.</span>
+        <span>Here the marks run level. Between two strokes the printer leaves a sliver of bare paper for the lake.</span>
+      </span>
+    </span>
+  </template>
+  <header class="masthead">
+    <a href="#frontispiece" class="wordmark" data-action="home" aria-label="Field Notes, return to the frontispiece">
+      <img src="assets/brand.svg" width="31" height="32" alt="">
+      <span>Field Notes</span><i></i><small>FIELD FOLIO</small>
+    </a>
+    <nav aria-label="Journal navigation">
+      <button data-action="index"><i class="icon i-list"></i><span>Contents</span></button>
+      <span class="nav-divider"></span>
+      <button data-action="about">About <span class="diagonal">↗</span></button>
+    </nav>
+  </header>
+  <main class="reading-room" aria-label="Reading table">
+    <div class="stage">
+      <div class="book-space">
+        <div id="book" class="book">
+          <div class="back-board"></div>
+          <div class="under-sheet under-sheet-cool" aria-hidden="true"></div>
+          <div class="under-sheet under-sheet-sand" aria-hidden="true"></div>
+          <div class="index-peek" aria-hidden="true"><i></i></div>
+          <div class="sample-peek" aria-hidden="true"><img src="assets/moon.jpg" alt=""></div>
+          <div class="bookmark" aria-hidden="true"></div>
+          <div class="loose-marker" aria-hidden="true"><span>FOLIO · I</span></div>
+          <div class="page-stack stack-left"></div><div class="page-stack stack-right"></div>
+          <div id="tabs" class="tabs" aria-label="Chapter bookmarks"></div>
+          <div id="leftPage" class="leaf left-page"></div>
+          <div id="rightPage" class="leaf right-page"></div>
+          <div class="gutter" aria-hidden="true"></div>
+          <img class="binder" src="assets/clip.png" alt="" draggable="false">
+          <div id="turnRoot" aria-hidden="true"></div>
+          <button class="corner corner-prev" data-action="prev" title="Click or drag the corner to turn back" aria-label="Turn to the previous page"></button>
+          <button class="corner corner-next" data-action="next" title="Click or drag the corner to turn forward" aria-label="Turn to the next page"></button>
+          <button id="frontCover" class="front-cover" aria-label="Open Field Notes" data-action="cover">
+            <span class="cover-spine"></span>
+            <span class="case-cutting" aria-hidden="true">
+              <span class="case-cutting-paper">
+                <b>The Naturalist’s Circular</b>
+                <span>At low water, the smallest fronds cling to the stones. A sheet of paper catches their branching lines before the tide returns.</span>
+              </span>
+              <span class="case-bulldog-clip" aria-hidden="true"></span>
+            </span>
+            <span class="cover-label"><span class="cover-catalog">NATURAL HISTORY &nbsp; / &nbsp; VOL. I</span><strong>Field <em>Notes.</em></strong><span class="cover-subtitle">A Collector’s Journal</span><img src="assets/fern.png" alt=""><span class="cover-foot">FIELD FOLIO &nbsp; · &nbsp; FIRST VOLUME</span></span>
+            <span class="case-night-press" aria-hidden="true">
+              <span class="case-night-paper">
+                <span class="case-night-mast">The Evening Observer</span>
+                <b>The moon in print</b>
+                <span class="case-night-column"><i></i>Two views of a full moon fill a single card. The pale rim shifts from one print to the next.</span>
+              </span>
+              <span class="case-news-tape"></span>
+              <span class="case-copper-clip" aria-hidden="true"></span>
+            </span>
+            <span class="case-loans" aria-hidden="true">
+              <span class="case-loan-carbon"></span>
+              <span class="case-loan-card">
+                <b>Circulation ledger</b>
+                <span class="case-loan-rule"><span>Issued</span><span>Returned</span></span>
+                <span class="case-loan-entry"><i>14 Mar</i><i>22 Mar</i></span>
+                <span class="case-loan-entry case-loan-later"><i>9 Apr</i><i>16 Apr</i></span>
+              </span>
+              <span class="case-keeper"><span class="case-stitch"></span></span>
+              <span class="case-ledger-clip" aria-hidden="true"></span>
+            </span>
+            <span class="case-note-stack" aria-hidden="true">
+              <span class="case-pencil-slip">proofs, in pencil</span>
+              <span class="case-rose-note"><span>Keep the two prints</span><span>side by side.</span></span>
+            </span>
+            <span class="case-fore-clip" aria-hidden="true"></span>
+            <span class="case-brass-clip" aria-hidden="true"></span>
+            <span class="case-repair" aria-hidden="true"></span>
+            <span class="cover-action">Open book &nbsp; →</span>
+          </button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to open the book and turn the pages.</noscript>
+    </div>
+    <div class="reader-tools">
+      <button class="tool-btn cover-control" data-action="cover"><i class="icon i-book"></i><span id="coverText">Close book</span></button>
+      <div class="pager">
+        <button class="arrow-btn" id="prev" data-action="prev" aria-label="Previous page" title="Previous page (←)">←</button>
+        <div class="position" aria-live="polite" aria-atomic="true"><span id="pageTitle">Frontispiece</span><span class="counter"><b id="currentNum">01</b><span> / </span><span id="totalNum">04</span></span></div>
+        <button class="arrow-btn" id="next" data-action="next" aria-label="Next page" title="Next page (→)">→</button>
+      </div>
+      <div class="view-tools">
+        <button class="tool-btn rotate-control" id="inspectToggle" aria-haspopup="dialog" aria-controls="inspection" aria-label="Rotate book"><svg class="cube-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m10 1.7 7.6 4.2v8.2L10 18.4l-7.6-4.3V5.9z"/><path d="M2.4 5.9 10 10.2l7.6-4.3M10 10.2v8.2"/></svg><span>Rotate book</span></button>
+        <button class="tool-btn focus-control" data-action="focus" aria-pressed="false" title="Focus mode" aria-label="Focus mode"><i class="icon i-focus"></i><span id="focusText">Focus mode</span></button>
+      </div>
+    </div>
+  </main>
+  <main id="cardPage" hidden></main>
+  <dialog id="inspection" aria-labelledby="inspectionTitle">
+    <header class="inspection-header">
+      <div class="inspect-heading"><svg class="cube-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m10 1.7 7.6 4.2v8.2L10 18.4l-7.6-4.3V5.9z"/><path d="M2.4 5.9 10 10.2l7.6-4.3M10 10.2v8.2"/></svg><h2 id="inspectionTitle">Object view</h2></div>
+      <div class="inspect-pager" aria-label="Turn pages in object view">
+        <button class="arrow-btn" id="inspectPrev" aria-label="Previous spread in object view" title="Previous spread (Page Up)">←</button>
+        <span id="inspectPosition" aria-live="polite" aria-atomic="true"></span>
+        <button class="arrow-btn" id="inspectNext" aria-label="Next spread in object view" title="Next spread (Page Down)">→</button>
+      </div>
+      <button class="inspect-exit" id="inspectExit"><span aria-hidden="true">←</span> Back to reading</button>
+    </header>
+    <div id="inspectionStage" class="inspection-stage" tabindex="0" aria-label="Three-dimensional model of Field Notes" aria-describedby="inspectHint inspectKeys" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Q E Home">
+      <div class="table-shadow" aria-hidden="true"></div>
+      <div id="modelFit" class="model-fit"><div class="folio-solid" id="folioSolid"></div></div>
+    </div>
+    <footer class="inspection-footer">
+      <button class="inspect-case" id="inspectCase"><i class="icon i-book" aria-hidden="true"></i><span>Close book</span></button>
+      <div class="inspect-guide"><p id="inspectHint">Drag to rotate. Trace an arc near the edge to roll the book.</p><p id="inspectKeys">Arrow keys to rotate · Page Up / Down to turn pages · Home to reset</p></div>
+      <div class="inspect-commands">
+        <button id="inspectReverse">Show back</button><button id="inspectHome" title="Reset view (Home)"><span aria-hidden="true">↺</span> Reset view</button>
+      </div>
+    </footer>
+  </dialog>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="dialog-shell">
+      <button class="close-panel" data-action="dismiss" aria-label="Close panel">×</button>
+      <div id="panelBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>

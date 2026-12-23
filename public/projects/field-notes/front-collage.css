@@ -1,0 +1,364 @@
+/* The clipped proof is printed at two sizes, on the opening leaf and in its archive mount. */
+.press-fragment, .press-proof {
+  position: relative;
+  container-type: inline-size;
+  display: block;
+  isolation: isolate;
+  color: #313b36;
+  text-align: left;
+  filter: drop-shadow(1px 2px 1.5px #49443154);
+}
+
+.press-fragment {
+  position: absolute;
+  z-index: 3;
+  top: 2.3%;
+  right: 1.5%;
+  width: 38.5%;
+  transform: rotate(5deg);
+  transform-origin: 46% 10%;
+  transition: transform .26s ease, filter .26s ease;
+}
+
+.press-cut {
+  display: block;
+  position: relative;
+  padding: 6cqi 6.5cqi 9cqi;
+  background-color: #dfd7c1;
+  background-image: linear-gradient(103deg,#b29a7059,transparent 24%,#f7eedc56 47%,#a3947352 49%,#ede6d458 51%,transparent 55%),
+                    linear-gradient(#f1eddd51,#c9c5af67),url(assets/paper-ivory.jpg);
+  background-size: cover,cover,270px;
+  clip-path: polygon(1% 2%,12% 1.8%,24% 2.1%,38% .7%,43% 1.4%,57% .5%,76% 1.4%,92% .5%,100% .7%,99.2% 25%,100% 45%,98.7% 67%,99.4% 96%,96% 94.4%,92% 95.7%,88% 94.8%,85.5% 96.5%,82% 95.2%,76% 98%,72% 96.7%,68% 97.9%,64.5% 96.4%,57% 98%,53% 96.6%,49% 99.2%,45% 98%,40% 99.4%,37% 98.4%,32.5% 99.3%,29% 97.7%,22% 99%,17% 97.5%,13% 98.2%,8% 96.6%,1% 98%,2% 87%,.2% 81%,1.1% 73%,.3% 59%,1.5% 42%,0 34%,1.1% 20%);
+}
+
+.press-issue {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0 1.7cqi;
+  border-bottom: 1px solid #575c50;
+  font: bold 3.25cqi/1 var(--mono);
+  letter-spacing: .06em;
+}
+.press-mast {
+  display: block;
+  text-align: center;
+  border-bottom: 3px double #4b5147;
+  padding: 2cqi 0 1.8cqi;
+  font: 600 8.8cqi/.99 var(--serif);
+  letter-spacing: -.055em;
+}
+.press-heading {
+  display: block;
+  padding: 2.1cqi 0 1.9cqi;
+  font: italic 600 10cqi/.93 var(--serif);
+  letter-spacing: -.045em;
+}
+.press-landscape {
+  display: block;
+  position: relative;
+  aspect-ratio: 3.15;
+  overflow: hidden;
+  border-block: 1px solid #303a3080;
+  background: url(assets/stamp.png) 51% 46% / 173% auto no-repeat;
+  filter: grayscale(1) contrast(1.8) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+.press-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqi;
+  margin-top: 2.5cqi;
+  font: 400 3.65cqi/1.12 Georgia,serif;
+  text-align: start;
+}
+.press-columns > :last-child { border-left: 1px solid #76746270; padding-left: 2.1cqi; }
+.press-liner {
+  position: absolute;
+  z-index: -1;
+  inset: 9% 5% -2% 6%;
+  transform: rotate(-8deg);
+  background: repeating-linear-gradient(0deg, transparent 0 6px, #6c808843 6px 7px),#c8cfc2;
+  border: 1px solid #8591856b;
+  box-shadow: .1cqw .14cqw .21cqw #34362936;
+}
+.press-tape {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  width: 39%;
+  height: 8.7%;
+  left: 33%;
+  top: -2.8%;
+  transform: rotate(-11deg);
+  background: repeating-linear-gradient(91deg,#c0d1d125 0px 1px,transparent 1px 3px),
+              linear-gradient(140deg,#668895d9,#6f929ab5 55%,#476f82cb);
+  clip-path: polygon(0 4%,100% 0,98% 23%,100% 37%,97% 71%,99% 99%,2% 100%,3.5% 82%,0 58%,2% 38%);
+}
+.working-note {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  left: 8.6%;
+  top: 80.5%;
+  width: 49%;
+  min-height: 12%;
+  padding: .78cqw 1.05cqw .63cqw;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: .15cqw;
+  transform: rotate(-4deg);
+  color: #3b4547;
+  background: linear-gradient(170deg,#d6bc697a,#f0dc8d8c 31%,#f4e2a17a 74%,#eddb8ba8),url(assets/paper-ivory.jpg) center/31cqw;
+  border-top: 1px solid #c8b470b0;
+  border-radius: 1px 1px 8% 1px;
+  box-shadow: .08cqw .13cqw .12cqw #63553640,.24cqw .45cqw .4cqw -.12cqw #54442c4f;
+  transition: transform .25s ease;
+}
+.working-note::after {
+  content: "";
+  position: absolute;
+  width: 15%;
+  height: .6cqw;
+  top: -.23cqw;
+  left: 17%;
+  background: #dcc99799;
+  transform: rotate(6deg);
+}
+.working-note span { font: 1.85cqw/1.12 var(--script); }
+.working-note small { font: .8cqw/1.15 var(--mono); color: #454b44; }
+.moon-test-strip {
+  position: absolute;
+  left: 84%;
+  top: 33%;
+  width: 12.3%;
+  height: 39%;
+  padding: 1.25cqw .75cqw;
+  transform: rotate(4deg);
+  display: grid;
+  grid-template-rows: repeat(4,1fr);
+  gap: .38cqw;
+  background: linear-gradient(91deg,#182a3d77,#33455822),url(assets/ink-indigo.jpg) center/25cqw;
+  border: .2cqw solid #d4c6ac;
+  box-shadow: 1px 3px 3px #51472b57;
+  pointer-events: none;
+}
+.moon-test-strip i {
+  width: 86%;
+  aspect-ratio: 1;
+  max-height: 100%;
+  place-self: center;
+  border-radius: 50%;
+  background: url(assets/moon.png) center/contain no-repeat;
+}
+.moon-test-strip i:nth-child(1) { opacity: .46; }
+.moon-test-strip i:nth-child(2) { opacity: .65; }
+.moon-test-strip i:nth-child(3) { opacity: .85; }
+
+.title-insert::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse .22cqw .12cqw at 3.1% 3.8%,#695d48 30%,#b4a587 60%,transparent 100%),
+    radial-gradient(ellipse .22cqw .12cqw at 7% 4%,#756953 30%,#c1b397 60%,transparent 100%);
+  pointer-events: none;
+}
+.plant-tape {
+  bottom: 14.5%;
+  right: 5%;
+  width: 21%;
+  height: 4.1%;
+  transform: rotate(-15deg);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 2px,#bed1ce58 2px 3px),
+    linear-gradient(125deg,#728b95c9,#9bb2b5b8 63%,#6c8891a3);
+}
+@media (max-width:600px) {
+  .book .plant-tape { bottom: 25%; }
+}
+
+.archive-figure-press .archive-mount {
+  background: linear-gradient(#e7e9d6a1,#c5cfbf83),
+              repeating-linear-gradient(0deg,transparent 0 21px,#74888860 21px 22px),
+              url(assets/paper-ivory.jpg) center/410px;
+}
+.press-proof { width: 83%; transform: rotate(-3deg); }
+@media (hover:hover) {
+  .press-fragment:hover { transform: rotate(2deg) translateY(-.25cqw); }
+  .working-note:hover { transform: rotate(-2deg) translateY(-.25cqw); }
+}
+@media (max-width:680px) {
+  .archive-figure-press .archive-mount { height:auto; aspect-ratio:1.12; }
+  .press-proof { width:min(79%,260px); }
+}
+@media (max-width:600px) {
+  .book .working-note { width:51%; top:80.8%; }
+  .book .working-note span { font-size:2.15cqw; }
+  .book .working-note small { font-size:1.05cqw; }
+}
+
+/* The loose botanical tag is stapled through its folded end. */
+.fern-pencil-slip {
+  position: absolute;
+  z-index: 2;
+  right: 3.5%;
+  top: 43%;
+  width: 26.5%;
+  padding: .7cqw .75cqw .48cqw 1.2cqw;
+  transform: rotate(7deg);
+  pointer-events: none;
+  color: #394c44;
+  font: 1.85cqw/.97 var(--script);
+  text-align: left;
+  background: linear-gradient(106deg,#8eac9375,#c7d4ad92 34%,#c6d5aba6 77%,#c0c998b3),
+              url(assets/paper-ivory.jpg) 30% 40% / 26cqw;
+  box-shadow: .12cqw .27cqw .2cqw -.1cqw #464b3570;
+  border-left: .2cqw solid #9ca987;
+}
+.fern-pencil-slip::before {
+  content: "";
+  position: absolute;
+  width: 1.55cqw;
+  height: .23cqw;
+  top: .28cqw;
+  left: .4cqw;
+  transform: rotate(-8deg);
+  border-radius: 20%;
+  background: linear-gradient(#4b514a, #d5d7c8 47%, #777d70 70%, #494d46);
+  box-shadow: -.08cqw .05cqw .08cqw #4d4c3e, .08cqw .09cqw .09cqw #62625590;
+}
+.fern-pencil-slip i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1cqw;
+  height: 1cqw;
+  background: linear-gradient(135deg,#a6b196 45%,#eeeeda 53%,#d5d8c2 73%);
+  clip-path: polygon(100% 0,100% 100%,0 100%);
+}
+
+/* A newspaper column lies under the tipped-in lunar print. */
+.observer-cutting {
+  position: absolute;
+  left: 2%;
+  top: 1.7%;
+  width: 87%;
+  height: 83%;
+  transform: rotate(-2.2deg);
+  pointer-events: none;
+  filter: drop-shadow(.11cqw .2cqw .16cqw #4e463e52);
+}
+.observer-paper {
+  height: 100%;
+  overflow: hidden;
+  padding: .8cqw 1.15cqw 0;
+  color: #474238;
+  text-align: left;
+  background: linear-gradient(99deg,#bfa97b47,#d9c8a442 42%,#b6a98361 49.4%,#f2e6c742 50.5%,#c8b99a5e),
+              url(assets/paper-ivory.jpg) 10% 50% / 29cqw;
+  clip-path: polygon(.4% 1.6%,4% 1%,9% 1.45%,13% .6%,22% .95%,29% .45%,38% 1.1%,45% .4%,53% .7%,62% .2%,74% .8%,85% 0,97% .8%,99.4% .4%,99% 33%,100% 65%,99% 96%,93% 96.9%,88% 95.8%,82% 97.7%,76% 96.5%,69% 98.2%,62% 97.7%,58% 99.5%,51% 98.4%,46% 99.4%,39% 97.3%,34% 98.6%,29% 98%,22% 99.3%,16% 97.8%,12% 98.5%,8% 97.2%,.6% 98.4%,1.1% 81%,0 52%,1% 37%);
+}
+.observer-dateline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 91%;
+  border-block: 1px solid #6e695b;
+  padding: .12cqw 0;
+  color: #46483d;
+}
+.observer-dateline b { font: 600 1.24cqw/1 var(--serif); font-variant: small-caps; }
+.observer-dateline i { font: .65cqw var(--mono); text-transform: uppercase; }
+.observer-paper strong { display: block; margin: .15cqw 0 .24cqw; font: 600 2.64cqw/.94 var(--serif); letter-spacing: -.045em; }
+.observer-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1cqw; border-top: 1px solid #716956; padding-top: .27cqw; }
+.observer-columns p { margin: 0; font: .96cqw/1.16 Georgia,serif; }
+.observer-columns p + p { padding-left: .6cqw; border-left: 1px solid #7c735e82; }
+.observer-profile {
+  width: 70%;
+  margin-top: 1.4cqw;
+  padding: .45cqw 0;
+  border-block: 1px solid #9a917c;
+  font: italic .95cqw/1.1 Georgia,serif;
+}
+.observer-profile i {
+  display: block;
+  height: 3.7cqw;
+  background: repeating-linear-gradient(142deg,#6c6858 0 .055cqw,transparent .07cqw .19cqw);
+  clip-path: polygon(0 57%,6% 37%,10% 48%,16% 24%,20% 27%,25% 11%,32% 32%,39% 39%,47% 58%,58% 67%,65% 81%,74% 76%,82% 83%,92% 63%,100% 50%,100% 92%,0 92%);
+}
+.art-board .lunar-plate { left: 12%; top: 16.7%; width: 71.8%; height: 61.8%; }
+.art-board .plate-orbit { width: 68%; left: 16%; top: 12.5%; }
+.art-board .plate-tape { left: 8%; top: 15%; width: 18%; height: 3.5%; transform: rotate(-24deg); }
+.art-board .plate-note { left: 24%; width: 65%; }
+.art-board .plate-note .hand { font-size: 1.95cqw; }
+
+/* Rolled jaw, stamped brass finger plate, punched eye and hinge pin. */
+.plate-clasp {
+  position: absolute;
+  top: 12.8%;
+  left: 10.2%;
+  z-index: 3;
+  width: 4.75cqw;
+  height: 4.15cqw;
+  transform: rotate(-13deg);
+  filter: drop-shadow(.14cqw .18cqw .1cqw #32332377);
+  pointer-events: none;
+}
+.plate-clasp::before {
+  content: "";
+  position: absolute;
+  inset: 3% 10% 11%;
+  clip-path: polygon(19% 68%,23% 30%,29% 9%,39% 2%,60% 0,71% 8%,76% 26%,78% 61%,99% 81%,97% 96%,4% 100%,1% 84%);
+  background: linear-gradient(109deg,#6d6342 7%,#d6c38c 12%,#988554 21%,#c5b580 39%,#d9c99a 53%,#b1a176 63%,#8e7b4c 75%,#605c43 90%);
+}
+.plate-clasp i {
+  position: absolute; top: 13%; left: 41%; width: 19%; height: 17%;
+  background: #625b41;
+  border-radius: 42%;
+  box-shadow: inset 0 .09cqw .12cqw #34382c,0 .11cqw .06cqw #f1e1ab;
+}
+.plate-clasp b {
+  position: absolute; left: 14%; right: 13%; bottom: 26%; height: 17%;
+  border-radius: .14cqw;
+  background: linear-gradient(#655c3e,#d7c792 30%,#9a875b 56%,#6d6345);
+}
+.plate-clasp::after {
+  content: "";
+  position: absolute; inset: auto 0 12%; height: 18%;
+  border-radius: .15cqw;
+  background: linear-gradient(#62593c 1%,#e1d2a5 19%,#bba36a 45%,#7b6b47 71%,#b9a879 90%,#565841);
+}
+.limb-memo {
+  display: grid;
+  align-content: center;
+  position: absolute;
+  z-index: 2;
+  top: 69%;
+  left: 2.7%;
+  width: 29%;
+  height: 13%;
+  padding: .8cqw 1cqw .6cqw;
+  transform: rotate(-6deg);
+  transform-origin: left top;
+  color: #593f3c;
+  font: 1.73cqw/1.02 var(--script);
+  text-align: left;
+  background: linear-gradient(176deg,#b17b6470,#e3b6a38a 23%,#e8c4b499 71%,#d19f888c),
+              url(assets/paper-ivory.jpg) center / 27cqw;
+  border-bottom-right-radius: 16% 7%;
+  box-shadow: .11cqw .24cqw .18cqw -.06cqw #433e345d;
+}
+.limb-memo i {
+  position: absolute;
+  top: .09cqw; left: 31%; width: 34%; height: .48cqw;
+  transform: rotate(4deg);
+  background: #e0cba8bb;
+}
+@media (hover:hover) {
+  .limb-memo:hover { transform: rotate(-3deg) translateY(-.1cqw); }
+}
+@media (max-width:600px) {
+  .book .fern-pencil-slip { right: 3.5%; top: 45%; font-size: 2.05cqw; }
+  .book .limb-memo { font-size: 2.05cqw; }
+}

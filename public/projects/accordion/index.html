@@ -1,0 +1,741 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>风琴文件夹 · 杨金作品收纳袋</title>
+<style>
+/* Layout concept: one expanding file folder floating on a white desk, freely rotatable; each divider is a portfolio section that slides out into a frosted reading sheet. */
+:root{
+  --desk:#F5F6F8; --desk-2:#ECEEF2;
+  --ink:#16181D; --ink-2:#5B616E; --ink-3:#9AA0AC;
+  --edge:rgba(255,255,255,.95); --line:rgba(22,24,29,.08); --shadow:rgba(40,48,70,.16);
+  --c1:#FFCF3A; --c2:#A3D85B; --c3:#FF8B4A; --c4:#6CC3F2; --c5:#F7A2C5; --c6:#B39BF6; --c7:#4CD3B6; --c8:#FF7D74;
+  --f-display:"Syne","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  color-scheme:light;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* ---------- stage ---------- */
+.stage{position:relative;height:100%;overflow:clip;display:grid;grid-template-rows:auto 1fr auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:radial-gradient(1200px 700px at 50% 60%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(var(--desk),var(--desk-2));
+  transition:filter .7s var(--ease),transform .9s var(--ease)}
+.stage.dim{transform:scale(.97)}
+.stage.dim .scene{opacity:.35;transition:opacity .6s}
+.stage .scene{transition:opacity .6s}
+.stage.reading .scene{visibility:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-block:22px 0;flex-wrap:wrap;position:relative;z-index:2}
+.brand{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:.02em;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand span{font-family:var(--f-body);font-weight:900}
+.brand small{font-family:var(--f-mono);font-weight:400;font-size:11px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.meta{font-size:12.5px;color:var(--ink-2)}
+
+.scene{position:relative;perspective:1900px;perspective-origin:50% 35%;min-height:0;overflow:visible;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.scene.grabbing{cursor:grabbing}
+.cam{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.folder{--W:600px;--H:430px;--Hf:286px;--Hs:356px;position:absolute;left:calc(var(--W) / -2);top:calc(var(--H) / -2);width:var(--W);height:var(--H);transform-style:preserve-3d;
+  transform:scale3d(var(--s,1),var(--s,1),var(--s,1));animation:rise 1.2s var(--ease) both}
+@keyframes rise{from{transform:translateY(70px) scale3d(var(--s,1),var(--s,1),var(--s,1))}to{transform:scale3d(var(--s,1),var(--s,1),var(--s,1))}}
+/* note: no opacity in this animation; an opacity animation would flatten the 3D folder and break depth sorting while rotating */
+#sheets{position:absolute;inset:0;transform-style:preserve-3d}
+
+.back,.front,.sheet,.gusset{position:absolute;transform-origin:50% 100%;transition:transform .95s var(--ease),clip-path .95s var(--ease),opacity .5s;will-change:transform}
+.back{left:0;bottom:0;width:100%;height:calc(var(--Hs) + 34px);border-radius:22px 22px 14px 14px;transform-style:preserve-3d;
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,248,251,.92));
+  border:1px solid var(--edge);box-shadow:0 30px 60px -30px var(--shadow),inset 0 0 0 1px rgba(22,24,29,.03)}
+.backface{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:grid;place-content:center;gap:10px;text-align:center;background:linear-gradient(180deg,#fff,#F3F5F8)}
+.backface b{font-family:var(--f-display);font-weight:800;font-size:40px;letter-spacing:.01em}
+.backface span{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.backface i{font-style:normal;font-size:14px;color:var(--ink-2)}
+
+/* ---------- divider sheets ---------- */
+.sheet{left:14px;bottom:4px;width:calc(var(--W) - 28px);height:var(--Hs);cursor:pointer;border-radius:4px 14px 10px 10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,#fff) 0%,color-mix(in srgb,var(--c) 10%,#fff) 40%,rgba(255,255,255,.96) 100%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 -1px 0 rgba(22,24,29,.05),0 10px 26px -18px rgba(40,48,70,.35)}
+.sheet .tab{position:absolute;top:-31px;left:var(--tx);height:32px;width:64px;display:flex;align-items:center;justify-content:center;
+  border-radius:9px 9px 0 0;background:var(--c);color:rgba(22,24,29,.88);font-weight:700;font-size:12px;white-space:nowrap;letter-spacing:.02em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 10px -8px rgba(0,0,0,.15)}
+.sheet .head{position:absolute;left:22px;right:22px;top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sheet .head b{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.01em}
+.sheet .head span{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+.sheet .thumbs{position:absolute;left:22px;right:22px;top:50px;display:flex;gap:10px;height:118px;overflow:hidden}
+.sheet .thumbs img{height:100%;width:auto;border-radius:4px;box-shadow:0 4px 12px -6px rgba(0,0,0,.35);object-fit:cover;pointer-events:none}
+.sheet.gone{visibility:hidden}
+
+.gusset{bottom:0;width:560px;height:var(--Hf);pointer-events:none;transform-origin:250px 100%!important;transition:transform .95s var(--ease),clip-path .95s var(--ease),width .95s var(--ease)!important;
+  background:repeating-conic-gradient(from -90deg at 250px 100%,rgba(255,255,255,.88) 0deg 2.2deg,rgba(214,221,232,.74) 2.2deg 4.4deg)}
+.gl{left:-242px}.gr{left:calc(var(--W) - 258px)}
+
+.front{left:0;bottom:0;width:100%;height:var(--Hf);border-radius:6px 6px 18px 18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.52) 55%,rgba(244,246,250,.62) 100%);
+  -webkit-backdrop-filter:blur(7px) saturate(1.1);backdrop-filter:blur(7px) saturate(1.1);
+  border:1px solid var(--edge);box-shadow:inset 0 1px 0 #fff,inset 0 -24px 40px -30px rgba(40,48,70,.25),0 30px 50px -30px var(--shadow);
+  -webkit-mask:radial-gradient(42px 30px at 50% 0,#0000 98%,#000 100%);mask:radial-gradient(42px 30px at 50% 0,#0000 98%,#000 100%)}
+.front .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 60%);background-size:250% 100%;background-position:var(--sx,100%) 0;transition:background-position 1.4s var(--ease)}
+.label{position:absolute;left:50%;top:116px;transform:translateX(-50%);width:260px;padding:14px 16px;border-radius:6px;background:rgba(255,255,255,.72);border:1px solid rgba(22,24,29,.06);text-align:center}
+.label b{display:block;font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:.06em}
+.label em{display:block;font-style:normal;font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.2em;margin-top:2px}
+.label span{display:block;margin-top:6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;white-space:nowrap;color:var(--ink-3);text-transform:uppercase}
+.snap{position:absolute;left:50%;top:52px;width:34px;height:34px;margin-left:-17px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#F2F3F6 55%,#DADDE4 100%);box-shadow:0 3px 8px -2px rgba(40,48,70,.35),inset 0 0 0 1px rgba(22,24,29,.06);transition:transform .5s var(--ease)}
+.snap::after{content:"";position:absolute;inset:10px;border-radius:50%;box-shadow:inset 0 1px 2px rgba(0,0,0,.18);background:#EEF0F4}
+.snap:hover{transform:scale(1.1)}
+.band{position:absolute;left:50%;top:69px;width:120px;height:120px;margin-left:-60px;pointer-events:none;transition:opacity .4s,transform .7s var(--ease)}
+.folder.open .band{opacity:0;transform:translateY(-14px) scale(.9)}
+
+.foot{display:grid;gap:12px;justify-items:center;padding-block:0 22px;position:relative;z-index:2}
+.hint{font-size:13px;color:var(--ink-2);min-height:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.hint kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+.reset{font-size:12px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:opacity .3s,transform .4s var(--ease)}
+.reset:hover{transform:rotate(-8deg)}
+.index{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
+.chip{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:12.5px;transition:transform .4s var(--ease),background .3s,box-shadow .3s}
+.chip::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.chip:hover,.chip.on{transform:translateY(-3px);background:#fff;box-shadow:0 8px 18px -10px var(--shadow)}
+
+/* ---------- reader ---------- */
+.reader{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.veil{position:absolute;inset:0;background:rgba(245,246,248,.6)}
+.paper{position:relative;width:min(1120px,100%);height:100%;border-radius:6px 22px 18px 18px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#fff) 0px,rgba(255,255,255,.92) 240px);
+  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);
+  border:1px solid #fff;box-shadow:0 40px 90px -40px rgba(40,48,70,.45),0 0 0 1px rgba(22,24,29,.04);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;will-change:clip-path}
+.paper-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 0 0}
+.paper-tab{height:36px;padding:0 18px;display:flex;align-items:center;gap:10px;border-radius:0 0 12px 0;background:var(--c);font-weight:700;font-size:14px;white-space:nowrap}
+.paper-tab i{font-style:normal;font-family:var(--f-mono);font-weight:500;font-size:11px;opacity:.6}
+.paper-tools{display:flex;gap:8px}
+.tool{height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.8);border:1px solid var(--line);font-size:13px;display:flex;align-items:center;gap:6px;transition:background .25s,transform .4s var(--ease)}
+.tool:hover{background:#fff;transform:translateY(-1px)}
+.paper-body{overflow:auto;overscroll-behavior:contain;padding:28px clamp(18px,5vw,64px) 56px;min-height:0}
+.content{max-width:960px;margin:0 auto}
+.content *{min-width:0}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.01em;margin:10px 0 0;text-wrap:balance}
+.h1 em{font-style:normal;font-family:var(--f-body);font-weight:900;margin-right:.25em}
+.sub{font-family:var(--f-display);font-weight:500;font-size:15px;color:var(--ink-2);margin-top:8px}
+.lead{max-width:62ch;font-size:15.5px;line-height:1.85;color:var(--ink-2);margin:18px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:12px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 26%,#fff)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;transition:transform .4s var(--ease)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.portrait{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -30px rgba(20,24,40,.5)}
+.portrait img{display:block;width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:36px}
+.stat{padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.78);border:1px solid var(--line)}
+.stat b{display:block;font-family:var(--f-display);font-weight:800;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--ink-2)}
+.block{margin-top:64px}
+.block h2{font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.3;margin:8px 0 0;text-wrap:balance}
+.block > p{max-width:64ch;font-size:15px;line-height:1.85;color:var(--ink-2);margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.card{padding:18px;border-radius:12px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.card small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3)}
+.card h4{margin:6px 0 0;font-size:16px}
+.card p{margin:6px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px;padding:18px 0;border-block:1px solid var(--line)}
+.dl b{display:block;font-size:12px;color:var(--ink-3);font-weight:500;margin-bottom:4px}
+.dl span{font-size:14px}
+.fig{margin:24px 0 0}
+.pic{display:block;width:100%;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 26px 50px -30px rgba(20,24,40,.5);cursor:zoom-in;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pic:hover{transform:translateY(-3px);box-shadow:0 34px 60px -30px rgba(20,24,40,.55)}
+.pic img{display:block;width:100%;height:auto}
+.pic.tall{max-height:560px;overflow:hidden;position:relative}
+.pic.tall::after{content:"点击查看全图";position:absolute;left:0;right:0;bottom:0;padding:40px 0 14px;text-align:center;font-size:12px;color:var(--ink-2);background:linear-gradient(transparent,rgba(255,255,255,.95))}
+.fig figcaption{margin-top:10px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.fig figcaption b{color:var(--ink);margin-right:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 22px;margin-top:10px}
+.phone{flex:0 0 auto;width:190px;scroll-snap-align:start;display:grid;gap:8px}
+.phone .pic{border-radius:22px;border:5px solid #fff;box-shadow:0 18px 36px -22px rgba(20,24,40,.55)}
+.phone span{font-size:12px;color:var(--ink-2);text-align:center}
+.timeline{display:grid;gap:14px;margin-top:22px}
+.job{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.job time{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.job h4{margin:0;font-size:17px}
+.job h4 small{font-weight:500;color:var(--ink-2);margin-left:8px;font-size:13px}
+.job ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.skill{padding:20px;border-radius:14px;background:rgba(255,255,255,.82);border:1px solid var(--line)}
+.skill small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3)}
+.skill h4{margin:6px 0 0;font-size:18px}
+.skill > p{margin:8px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.skill dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:13px;line-height:1.7}
+.skill dt{color:var(--ink-3);white-space:nowrap}.skill dd{margin:0}
+.skill .note{margin-top:12px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--c) 18%,#fff);font-size:12.5px;line-height:1.7}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.link{display:grid;gap:4px;padding:18px;border-radius:12px;background:rgba(255,255,255,.82);border:1px solid var(--line);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s}
+.link:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--shadow)}
+.link b{font-size:12px;color:var(--ink-3);font-weight:500}
+.link span{font-size:15px;word-break:break-all}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:72px;padding-top:22px;border-top:1px solid var(--line)}
+.pager button{display:grid;gap:4px;text-align:left;padding:10px 0;transition:transform .4s var(--ease)}
+.pager button:last-child{text-align:right}
+.pager button:hover{transform:translateX(4px)}
+.pager button:first-child:hover{transform:translateX(-4px)}
+.pager small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.pager b{font-size:16px}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 70ms)}
+
+.lightbox{position:fixed;inset:0;z-index:40;background:rgba(245,246,248,0);transition:background .5s;cursor:zoom-out;overflow:auto}
+.lightbox.in{background:rgba(245,246,248,.94)}
+.lightbox img{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:6px;box-shadow:0 40px 90px -30px rgba(20,24,40,.6);will-change:transform}
+
+@media (max-width:760px){
+  .split,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr);gap:8px}
+  .paper-tools .tool span,.paper-tools kbd{display:none}
+  .paper-bar{gap:4px;padding-right:8px}
+  .paper-tab{padding:0 9px;gap:5px}
+  .paper-tools{gap:4px;flex-shrink:0}
+  .paper-tools .tool{padding:0 9px;min-width:36px;height:40px;justify-content:center;white-space:nowrap}
+  .top{padding-block:16px 0}
+  .meta{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+*{box-sizing:border-box}body{margin:0}
+</style></head><body>
+
+<div class="stage" id="stage">
+  <header class="top">
+    <div class="brand"><span>杨金</span>YANG JIN<small>AI.Simplify · Portfolio</small></div>
+    <div class="meta">AI 让设计变得更加简单</div>
+  </header>
+
+  <div class="scene" id="scene">
+    <div class="cam" id="cam">
+      <div class="folder" id="folder">
+        <div class="back" id="back"><div class="backface"><span>AI.Simplify</span><b>Yang Jin · Portfolio</b><i>Turn me around and open the folder</i></div></div>
+        <div id="sheets"></div>
+        <div class="gusset gl" id="gl"></div>
+        <div class="gusset gr" id="gr"></div>
+        <div class="front" id="front">
+          <div class="sheen"></div>
+          <svg class="band" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 0 C 62 40, 90 70, 118 118" fill="none" stroke="#FFCF3A" stroke-width="3" stroke-linecap="round"/></svg>
+          <button class="snap" id="snap" aria-label="打开收纳袋"></button>
+          <div class="label"><b>YANG JIN</b><em>PORTFOLIO</em><span>AI Product Ops · Content Creator</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="hint"><span id="hint">拖动可自由旋转 · 点按扣或向下滚动打开</span><button class="reset" id="reset" aria-label="把收纳袋转回正面">↺ 回正</button></div>
+    <nav class="index" id="index" aria-label="分区"></nav>
+  </footer>
+</div>
+
+<div class="reader" id="reader" hidden>
+  <div class="veil" id="veil"></div>
+  <article class="paper" id="paper" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <div class="paper-bar">
+      <div class="paper-tab" id="ptab"></div>
+      <div class="paper-tools">
+        <button class="tool" id="prevBtn" aria-label="上一页">←<span>上一页</span></button>
+        <button class="tool" id="nextBtn" aria-label="下一页"><span>下一页</span>→</button>
+        <button class="tool" id="closeBtn" aria-label="放回袋中">放回 <kbd style="font-family:var(--f-mono);font-size:10px;opacity:.6">Esc</kbd></button>
+      </div>
+    </div>
+    <div class="paper-body" id="pbody"><div class="content" id="content"></div></div>
+  </article>
+</div>
+
+<script>
+(() => {
+const I = n => `img/${n}.jpg`, T = n => `img/t/${n}.jpg`;
+const SITE = 'https://aisimplify.design';
+const XHS = 'https://www.xiaohongshu.com/user/profile/5f6f27cc0000000001003d99';
+const GH = 'https://github.com/jinyang-simplify';
+
+/* ---------- content (migrated from aisimplify.design) ---------- */
+const S = [
+  { id:'about', tab:'关于', en:'About Me', c:'var(--c1)', hex:'#FFCF3A', thumbs:['me-illu','me-photo','me-cover'], count:'profile', type:'about' },
+  { id:'zoumaling', tab:'走马岭', en:'Zoumaling', c:'var(--c2)', hex:'#A3D85B', thumbs:['zml-01','zml-03','zml-08'], count:'project 01', type:'project',
+    p:{ no:'PROJECT 01 · 2026 · DIGITAL PRODUCT', zh:'走马岭', en:'Zou Ma Ling · Digital Pre-operation Platform',
+      lead:'把静态乡村规划转译为一套可体验、可管理、可观察的数字系统。在建设发生之前，先让游客走进故事，也让运营者看见真实选择。',
+      tags:['产品策略','交互体验','乡村运营','AI 协作','React','Vite','Supabase'], hero:'zml-01',
+      meta:[['项目角色','产品策划 · 体验设计 · 前端实现'],['项目类型','乡村旅游 / 数字预运营'],['交付范围','游客端 · 管理后台 · 数据闭环']],
+      ctx:{h:'规划不该只停在一张完成图里。',t:'乡村项目从规划到落地周期很长。传统成果可以描述空间，却难以提前回答游客会被什么吸引、愿意怎么走，以及哪些内容值得优先建设。',
+        pains:[['游客看不懂','规划信息完整，但缺少可进入的故事和清晰的游览线索。'],['运营难验证','路线与业态依赖经验判断，建设前缺少真实偏好反馈。'],['内容难维护','展示端与管理端分离，点位、路线和建设策略难以持续更新。']]},
+      app:[{h:'先给游客一个身份，再给他一条有理由的路线。',t:'我把“预运营”设为核心：先用轻量测试识别体验倾向，生成古道身份、推荐点位和游览理由，让游客从“看规划”转向“领取一段旅程”。',img:'zml-03',cap:['体验入口','用角色测试把抽象偏好转化为可理解的古道身份。']},
+           {h:'游客端讲成旅程，管理端拆回数据。',t:'地图组织路线、点位、故事与服务信息；后台则维护景点、规划策略和行为记录，把展示与运营放进同一个闭环。',img:'zml-08',cap:['地图是体验主场','推荐点位可被调整，并转换为个人游览计划。']}],
+      out:{h:'让每一次点击，都成为下一轮规划的线索。',t:'系统形成从游客偏好、个性路线、行为记录到运营迭代的完整路径。它不替代规划判断，而是为内容调整和建设优先级增加一层可观察的依据。',img:'zml-24',cap:['决策反馈','用路线组合和热度分布，辅助判断后续建设重点。'],
+        stats:[['24','完整产品界面'],['17','游览点位'],['2','游客端与管理端']]},
+      more:['zml-04','zml-06','zml-12','zml-18'], link:SITE+'/projects/zoumaling/' } },
+  { id:'resume', tab:'稿定简历', en:'Gaoding Resume', c:'var(--c3)', hex:'#FF8B4A', thumbs:['rs-hero','rs-02','rs-03'], count:'project 02', type:'project',
+    p:{ no:'PROJECT 02 · 2026 · AI PRODUCT', zh:'稿定简历', en:'Gaoding Resume · Explainable AI Resume Assistant',
+      lead:'不只润色句子，而是先读懂岗位、找到真实证据，再和用户一起改好。让每条建议都有依据，也让最终简历经得住面试追问。',
+      tags:['产品策略','AI 应用','体验设计','真实性护栏','React','TypeScript','OpenAI API'], hero:'rs-hero',
+      meta:[['项目角色','产品策划 · 体验设计 · 前端实现'],['项目类型','AI 求职工具 / Web 产品'],['面向用户','应届生及工作 1–3 年的求职者']],
+      ctx:{h:'看懂岗位，才能写对简历。',t:'应届生和职场新人往往不会解读 JD，也不知道简历该删什么、改什么。通用 AI 的修改原因不透明，还可能虚构数据和经历，给面试带来风险。',
+        pains:[['岗位看不懂','分不清硬性门槛和加分项。'],['经历讲不清','写了职责，却没说清个人贡献。'],['修改不放心','不知道改写依据，也难以核实事实。']]},
+      app:[{h:'每一步有依据，每一处可决定。',t:'我将优化过程设计为“材料上传—岗位诊断—对比优化—确认导出”四个阶段。系统解析简历与 JD，通过八个维度发现问题，并说明每项修改的岗位依据和事实状态。',img:'rs-03',tall:1,cap:['先找到问题','用岗位要求与经历证据，确定修改优先级。']},
+           {h:'原稿在左，修改在右。',t:'保留原始简历，高亮修改痕迹。用户可以查看原因、继续编辑，也可以撤销或恢复原文。',img:'rs-04',tall:1,cap:['修改由用户掌握','每一处改动都能查看原因、编辑或恢复。']}],
+      out:{h:'让每一次改写，都能追溯到真实经历。',t:'形成从材料输入到文件导出的完整体验。用户可以看见岗位要求、个人经历与修改建议之间的关系，核对事实后，再导出最终版本。',img:'rs-06',tall:1,cap:['事实确认后再交付','未经确认的推断和虚拟示例不能进入最终简历。'],
+        stats:[['可理解','知道为什么改'],['可控制','逐项编辑与恢复'],['可交付','DOCX · PDF · 修改报告']]},
+      more:['rs-01','rs-02'], link:SITE+'/projects/resume-notes/', demo:SITE+'/projects/resume-notes/demo/' } },
+  { id:'prompt', tab:'反推插件', en:'Image Prompt', c:'var(--c4)', hex:'#6CC3F2', thumbs:['ip-cover','ip-hist','ip-wide'], count:'project 03', type:'project',
+    p:{ no:'PROJECT 03 · 2026 · AI BROWSER EXTENSION', zh:'Image Prompt', en:'Image Prompt · Reverse the Visual',
+      lead:'不离开正在浏览的页面，把一张参考图转译成结构完整、可以继续修改的中文生图提示词。',
+      tags:['产品策略','Chrome 扩展','多模态 AI','体验设计','TypeScript'], hero:'ip-cover',
+      meta:[['项目角色','产品策划 · 体验设计 · 前端实现'],['项目类型','多模态 AI / Chrome 扩展'],['当前交付','可安装原型 · 交互演示']],
+      ctx:{h:'灵感出现的地方，往往不是 AI 对话框。',t:'设计师在 Pinterest、素材站或项目网页看到参考图后，通常要先保存图片，再切换到 AI 工具重新上传和解释需求。真正耗时的不是模型识图，而是上下文在多个工具之间不断断裂。',
+        pains:[['离开现场','参考图来自浏览过程，生成提示词却必须跳到另一个工具。'],['重复说明','每次都要重新上传、说明用途，并补充输出格式要求。'],['结果不稳定','通用图片描述难以直接生图，也容易遗漏构图、材质和光影。']]},
+      app:[{h:'不是重新做一个模型，而是把方法变成稳定体验。',t:'我把原本依赖对话的反推 Skill，拆成固定入口、结构化输出、继续修改和本地历史。用户不需要理解背后的提示词工程，也能获得一致的结果。',imgs:['ip-long','ip-campus','ip-wide'],cap:['方法资产','62 例建筑效果图、展板和分析图提示词，用于评测和校准输出。']},
+           {h:'把功能放回图片旁边。',t:'我选择浏览器扩展而不是上传网页。用户右键选择参考图后，结果卡片直接出现在原图附近，浏览、判断、修改和复制始终发生在同一个上下文中。',img:'ip-scene',cap:['不离开原页面','发现图片、右键触发、生成与修改连成一条路径。']}],
+      out:{h:'把“看起来像”，拆成可编辑的视觉语言。',t:'模型返回的不只是一段长文本，而是一份可校验的数据结构：约 260–360 字的中文核心提示词，加上主体、构图、光影、色彩与风格标签，让用户能直接复制，也能继续调整、保存和恢复历史结果。',img:'ip-hist',narrow:1,cap:['历史记录','保存结果，支持恢复、复制与删除。'],
+        stats:[['原位完成','不离开正在浏览的页面'],['可继续改','从一次答案变成可协作初稿'],['可追溯','历史记录支持恢复、复制与删除']]},
+      more:[], link:SITE+'/projects/image-prompt/' } },
+  { id:'content', tab:'内容运营', en:'Content & Community', c:'var(--c5)', hex:'#F7A2C5', thumbs:['ct-01','ct-04','gp-01'], count:'operations', type:'content' },
+  { id:'workflow', tab:'AI 工作流', en:'AI Workflow & Prompts', c:'var(--c6)', hex:'#B39BF6', thumbs:['pr-01','pr-18','pr-40'], count:'4 skills', type:'workflow' },
+  { id:'design', tab:'设计表达', en:'Design Portfolio', c:'var(--c7)', hex:'#4CD3B6', thumbs:['ds-01','ds-03','ds-05'], count:'16 pages', type:'design' },
+  { id:'contact', tab:'联系', en:'Say Hi', c:'var(--c8)', hex:'#FF7D74', thumbs:['me-line'], count:'contact', type:'contact' },
+];
+const SKILLS = [
+  { k:'01 / ARTICLE GENERATOR', t:'文章生成 Skill', i:'面向教程、方法论与产品解读等长文场景，从主题和资料出发建立完整叙事，而不是直接拼接一篇文案。',
+    b:[['适用场景','深度教程、工具测评、产品分析、方法论总结和 AI＋建筑案例拆解。'],['必要输入','主题、目标读者、传播目标、文章篇幅、参考资料以及必须保留的核心观点。'],['处理逻辑','先提炼观点和读者问题，再搭建大纲、补充论据与案例，最后检查事实、语气和结构。'],['最终输出','标题方案、分层大纲、完整正文、摘要、金句和行动引导，可继续人工编辑。']],
+    n:'人工介入点：判断选题价值、核实事实、补充个人经验，并对最终观点负责。' },
+  { k:'02 / SOCIAL POST', t:'图文笔记文案 Skill', i:'面向小红书图文发布场景，将图片内容、用户利益点和平台语感组合成简洁、可读、可直接发布的文案。',
+    b:[['适用场景','作品展示、AI 工具教程、使用心得、案例拆解以及从图片出发的内容发布。'],['必要输入','待发布图片、内容主题、目标读者、核心关键词、期望语气与需要避免的表达。'],['处理逻辑','识别图片主题和信息层级，提炼对用户有价值的重点，再按平台的阅读节奏组织标题和正文。'],['最终输出','多个标题候选、精简正文、关键词与话题建议，并保留人工调整个人语气的空间。']],
+    n:'人工介入点：确认图片与文字是否一致，删除套话，补充真实感受和具体经验。' },
+  { k:'03 / PROMPT REVERSE', t:'图片提示词反推 Skill', i:'从参考图中拆解可被生图模型理解的视觉语言，将“看起来像”转化为结构化、可调整的中文提示词。',
+    b:[['适用场景','参考图复刻、风格研究、建筑效果图、海报视觉、人群行为分析图和系列配图生产。'],['必要输入','一张或多张参考图、目标生图工具、所需画面比例，以及希望保留或修改的视觉特征。'],['处理逻辑','依次拆解主体、构图、视角、光影、色彩、材质、风格和参数，并补充必要的反向约束。'],['最终输出','一段约 300 字的中文生图提示词，兼容 GPT Image、即梦、ComfyUI 等工具继续调整。']],
+    n:'人工介入点：根据生成模型反复测试主体和风格词权重，保证结果可复现而不是只能偶然出现。' },
+  { k:'04 / SKETCHUP MODEL', t:'可编辑 SketchUp 模型 Skill', i:'根据图纸、尺寸、参考图或文字描述搭建可继续修改的 SketchUp 模型，也能整理已有 SU 模型的结构。',
+    b:[['适用场景','建筑体块、室内空间与构件建模，以及已有 SU 模型的分组、标签和材质整理。'],['必要输入','建模范围、单位、已知尺寸、参考图纸或图片，以及需要保留的细节和后续修改方式。'],['组织逻辑','按可独立编辑的对象拆分群组和组件，用标签管理显示，让材质按用途独立替换。'],['最终输出','优先交付已验证的 SKP；环境受限时交付可运行的 Ruby 脚本与模型说明。']],
+    n:'人工介入点：确认关键尺寸、组件联动和材质范围，并在 SketchUp 中检查结构、比例与可编辑性。' },
+];
+const CONTENT = ['小红书账号主页','微信公众号账号界面','抖音账号界面'];
+const GROUPS = [['AI.Simplify 学习分享群 1','500 名成员'],['AI.Simplify 学习分享群 2','499 名成员'],['AI.Simplify 分享学习群 3','486 名成员'],['AI.Simplify 学习分享群 4','456 名成员'],['AI.Simplify 学习分享群 5','82 名成员']];
+const PROMPTS = ['pr-01','pr-03','pr-10','pr-18','pr-25','pr-40','pr-50','pr-66'];
+const DESIGN = Array.from({length:16},(_,i)=>`ds-${String(i+1).padStart(2,'0')}`);
+
+const N = S.length;
+const $ = s => document.querySelector(s);
+const folder = $('#folder'), cam = $('#cam'), sheetsEl = $('#sheets'), front = $('#front'), back = $('#back'), scene = $('#scene');
+const gl = $('#gl'), gr = $('#gr'), hint = $('#hint'), index = $('#index');
+const reader = $('#reader'), paper = $('#paper'), content = $('#content'), pbody = $('#pbody'), ptab = $('#ptab'), stage = $('#stage'), veil = $('#veil');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad = n => String(n).padStart(2,'0');
+
+/* ---------- build sheets + index ---------- */
+const sheets = S.map((s,i) => {
+  const el = document.createElement('div');
+  el.className = 'sheet';
+  el.style.setProperty('--c', s.c);
+  el.style.setProperty('--tx', (12 + i * 66.5) + 'px');
+  el.setAttribute('role','button'); el.tabIndex = 0;
+  el.setAttribute('aria-label', `${pad(i+1)} ${s.tab} ${s.en}`);
+  el.innerHTML = `<div class="tab">${s.tab}</div>
+    <div class="head"><b>${s.en}</b><span>${pad(i+1)} · ${s.count}</span></div>
+    <div class="thumbs">${s.thumbs.map(k=>`<img src="${T(k)}" alt="" draggable="false">`).join('')}</div>`;
+  sheetsEl.appendChild(el);
+  return el;
+});
+S.forEach((s,i) => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.style.setProperty('--c', s.c); b.textContent = s.tab;
+  b.addEventListener('mouseenter', () => { state.hover = i; layout(); });
+  b.addEventListener('mouseleave', () => { state.hover = -1; layout(); });
+  b.addEventListener('click', () => openSection(i));
+  index.appendChild(b);
+});
+const chips = [...index.children];
+
+/* ---------- folder layout ---------- */
+const state = { open:false, hover:-1, pulled:-1, reading:-1 };
+const GAP = 9, HF = 286;
+const rad = d => d * Math.PI / 180;
+function layout(){
+  const o = state.open, h = state.hover, p = state.pulled;
+  const depth = o ? 4.2 : 1;
+  sheets.forEach((el,i) => {
+    let a = o ? -46 + i * (40 / (N - 1)) : -1.2 + i * 0.45;
+    let lift = 0; const z = -(i + 1) * GAP * depth;
+    if (h === i && p < 0) lift = o ? 70 : 18;
+    if (o && h >= 0 && p < 0) { if (i < h) a -= 5; if (i > h) a += 2; }
+    if (p === i) lift = 320;
+    el.style.transform = `translateZ(${z}px) rotateX(${a}deg) translateY(${-lift}px)`;
+  });
+  const aF = o ? -58 : 0, zB = -N * GAP * depth - (o ? 14 : 9), aB = o ? 6 : 2;   // back wall sits right behind the last divider
+  front.style.transform = `rotateX(${aF}deg)`;
+  back.style.transform = `translateZ(${zB}px) rotateX(${aB}deg)`;
+  // Bellows: a fan from the front pocket to the last divider. The element box is sized to the fan
+  // itself, because Chrome depth-sorts by the unclipped box; a box that reached past the back wall
+  // made the pleats show through it when the folder was turned around.
+  const D = 250, H = HF;
+  const pt = (z,a) => `${(D - z + H * Math.sin(rad(a))).toFixed(1)}px ${(H - H * Math.cos(rad(a))).toFixed(1)}px`;
+  const zL = -N * GAP * depth, aL = o ? -46 + (N - 1) * (40 / (N - 1)) : -1.2 + (N - 1) * 0.45;
+  gl.style.clipPath = gr.style.clipPath = `polygon(${D}px ${H}px, ${pt(0,aF)}, ${pt(zL,aL)}, ${(D - zL).toFixed(1)}px ${H}px)`;
+  gl.style.width = gr.style.width = (D - zL + Math.max(0, H * Math.sin(rad(aL))) + 2).toFixed(1) + 'px';
+  gl.style.transform = gr.style.transform = 'rotateY(90deg)';
+  folder.classList.toggle('open', o);
+  front.style.setProperty('--sx', o ? '0%' : '100%');
+  chips.forEach((c,i) => c.classList.toggle('on', i === h));
+  hint.textContent = o ? '拖动旋转 · 点击任意一页把它抽出来 · Esc 合上' : '拖动可自由旋转 · 点按扣或向下滚动打开';
+}
+
+/* intro: dividers drop in one by one */
+sheets.forEach((el,i) => { el.style.transition = 'none'; el.style.transform = `translateZ(${-(i+1)*GAP}px) translateY(80px)`; el.style.opacity = 0; });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  sheets.forEach((el,i) => { el.style.transition = ''; el.style.transitionDelay = reduce ? '0ms' : (350 + i * 65) + 'ms'; el.style.opacity = 1; });
+  layout();
+  setTimeout(() => sheets.forEach(el => el.style.transitionDelay = ''), 1700);
+}));
+
+/* ---------- free rotation: drag with inertia ---------- */
+const HOME = { x:-12, y:-16 };
+const rot = { x:HOME.x, y:HOME.y, vx:0, vy:0 };
+let drag = null, dragged = false, homing = false, t0 = performance.now(), openTilt = 0;
+scene.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  drag = { x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, lt:performance.now(), moved:0 };
+  dragged = false; homing = false; rot.vx = rot.vy = 0;
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const now = performance.now(), dx = e.clientX - drag.lx, dy = e.clientY - drag.ly, dt = Math.max(8, now - drag.lt);
+  drag.moved += Math.abs(dx) + Math.abs(dy);
+  if (drag.moved > 6 && !dragged) { dragged = true; scene.classList.add('grabbing'); if (state.hover >= 0) { state.hover = -1; layout(); } }
+  if (!dragged) return;
+  rot.y += dx * .42; rot.x -= dy * .32;
+  rot.x = Math.max(-80, Math.min(40, rot.x));
+  rot.vy = dx * .42 / dt * 16; rot.vx = -dy * .32 / dt * 16;
+  drag.lx = e.clientX; drag.ly = e.clientY; drag.lt = now;
+});
+const endDrag = () => { if (!drag) return; drag = null; scene.classList.remove('grabbing'); setTimeout(() => dragged = false, 0); };
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+scene.addEventListener('click', e => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+scene.addEventListener('dblclick', e => { if (!e.target.closest('.sheet')) goHome(); });
+function goHome(){ homing = true; rot.vx = rot.vy = 0; rot.y = ((rot.y + 180) % 360 + 360) % 360 - 180; }
+$('#reset').addEventListener('click', goHome);
+
+(function loop(now){
+  if (!drag) {
+    rot.y += rot.vy; rot.x += rot.vx;
+    rot.vy *= .94; rot.vx *= .9;
+    if (rot.x < -80 || rot.x > 40) { rot.x = Math.max(-80, Math.min(40, rot.x)); rot.vx = 0; }
+    if (homing) {
+      rot.x += (HOME.x - rot.x) * .08; rot.y += (HOME.y - rot.y) * .08;
+      if (Math.abs(HOME.x - rot.x) + Math.abs(HOME.y - rot.y) < .05) homing = false;
+    }
+  }
+  openTilt += ((state.open ? -8 : 0) - openTilt) * .06;
+  const idle = reduce || drag || Math.abs(rot.vy) > .05 ? 0 : Math.sin((now - t0) / 1800) * 1.2;
+  cam.style.transform = `rotateX(${(rot.x + openTilt).toFixed(2)}deg) rotateY(${(rot.y + idle).toFixed(2)}deg)`;
+  requestAnimationFrame(loop);
+})(performance.now());
+
+function fit(){
+  const sc = scene.getBoundingClientRect();
+  const s = Math.min(1, (document.documentElement.clientWidth - 20) / 735, (sc.height - 20) / 560);
+  folder.style.setProperty('--s', Math.max(.28, s).toFixed(3));
+}
+addEventListener('resize', fit); fit();
+folder.addEventListener('animationend', () => folder.style.animation = 'none');
+
+/* ---------- open / close ---------- */
+function setOpen(v){ if (state.open === v) return; state.open = v; layout(); }
+$('#snap').addEventListener('click', e => {
+  e.stopPropagation();
+  const t = e.detail ? tabAt(e.clientX, e.clientY) : -1;   // a tab drawn over the button wins
+  if (t >= 0) openSection(t); else setOpen(!state.open);
+});
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  if (state.reading >= 0 || Date.now() < wheelLock) return;
+  if (e.deltaY > 8 && !state.open) { setOpen(true); wheelLock = Date.now() + 700; }
+  else if (e.deltaY < -8 && state.open) { setOpen(false); wheelLock = Date.now() + 700; }
+}, {passive:true});
+/* Chrome's hit-testing in a rotated 3D stack often lets a front divider's body swallow the
+   pointer over a tab behind it, so hover and click are resolved here from the tabs' projected boxes. */
+const tabs = sheets.map(el => el.querySelector('.tab'));
+const inBox = (r, x, y, m = 0) => x >= r.left - m && x <= r.right + m && y >= r.top - m && y <= r.bottom + m;
+function tabAt(x, y){
+  let best = -1, bd = Infinity;
+  tabs.forEach((t,i) => {
+    const r = t.getBoundingClientRect();
+    if (!inBox(r, x, y, 3)) return;
+    const d = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+function sheetAt(x, y){
+  const t = tabAt(x, y);
+  if (t >= 0) return t;
+  const hit = document.elementFromPoint(x, y);
+  if (hit && hit.closest('.front')) return -1;
+  const h = state.hover;   // keep a lifted divider while the pointer stays on it
+  if (h >= 0) { const r = sheets[h].getBoundingClientRect(), tr = tabs[h].getBoundingClientRect();
+    if (inBox(r, x, y) || inBox(tr, x, y, 6)) return h; }
+  const sh = hit && hit.closest('.sheet');
+  return sh ? sheets.indexOf(sh) : -1;
+}
+let hoverRaf = 0;
+scene.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || drag || state.pulled >= 0 || hoverRaf) return;
+  const x = e.clientX, y = e.clientY;
+  hoverRaf = requestAnimationFrame(() => {
+    hoverRaf = 0;
+    const i = sheetAt(x, y);
+    if (i !== state.hover) { state.hover = i; layout(); }
+  });
+});
+scene.addEventListener('pointerleave', () => { if (state.hover >= 0 && state.pulled < 0) { state.hover = -1; layout(); } });
+scene.addEventListener('click', e => {
+  if (e.target.closest('#snap')) return;
+  // the folder sways while idle, so press and release can land on different elements;
+  // still honour a click that ends on the snap button
+  if (inBox($('#snap').getBoundingClientRect(), e.clientX, e.clientY, 4)) {
+    const t = tabAt(e.clientX, e.clientY);
+    return t >= 0 ? openSection(t) : setOpen(!state.open);
+  }
+  const i = sheetAt(e.clientX, e.clientY);
+  if (i >= 0) return openSection(i);
+  if (e.target.closest('.front')) setOpen(!state.open);
+});
+sheets.forEach((el,i) => el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSection(i); } }));
+
+/* ---------- reader templates ---------- */
+const pic = (k, cls='') => `<button class="pic ${cls}" data-full="${I(k)}" aria-label="放大查看"><img src="${I(k)}" alt="" loading="lazy"></button>`;
+const fig = (k, cap, cls='') => `<figure class="fig reveal">${pic(k,cls)}${cap ? `<figcaption><b>${cap[0]}</b>${cap[1]}</figcaption>` : ''}</figure>`;
+const R = (html, d) => html; // readability helper
+function aboutHTML(){
+  return `<div class="split">
+      <div>
+        <div class="eyebrow reveal" style="--d:0">About me · AI.Simplify</div>
+        <h1 class="h1 reveal" id="ptitle" style="--d:1"><em>杨金</em>Yang Jin</h1>
+        <div class="sub reveal" style="--d:2">AI 产品运营 · 内容创作者 · 设计 × AI</div>
+        <p class="lead reveal" style="--d:3">我是一名关注 AI、设计与产品体验的内容创作者和实践者。我喜欢从真实需求出发，把模糊的问题梳理清楚，再通过内容、设计或产品方案完成验证。</p>
+        <p class="lead reveal" style="--d:4">过去的建筑学习经历让我形成了拆解复杂问题、协调多方需求和反复迭代方案的习惯，这些能力也沉淀为我的产品思维。我已将内容流程转化为可复用的 AI 工作流，并开发多个自定义 Skill；面对快速变化的 AI，我始终愿意探索、验证和分享。</p>
+        <div class="tags reveal" style="--d:5">${['AI 内容运营','社群运营','AI 工作流','Prompt 策略','设计表达'].map(t=>`<span>${t}</span>`).join('')}</div>
+      </div>
+      <figure class="fig reveal" style="--d:3;margin:0"><div class="portrait">${pic('me-illu')}</div></figure>
+    </div>
+    <div class="stats">${[['200+','原创笔记'],['8675','小红书账号粉丝'],['21.6万','获赞与收藏'],['4 × 500','AI 设计垂类社群']].map((s,n)=>`<div class="stat reveal" style="--d:${n+5}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+    <section class="block reveal"><div class="eyebrow">Experience</div><h2>我的经历</h2>
+      <div class="timeline">
+        <article class="job"><time>2025.11 — 至今</time><div><h4>小红书 AI 账号运营<small>项目负责人</small></h4><ul>
+          <li>面向建筑设计师、设计专业学生及 AI 工具使用者，负责用户分析、内容定位、选题策划、内容生产和数据复盘，独立推进账号从 0 到 1 的完整运营链路。</li>
+          <li>累计发布原创笔记 200＋篇，多篇浏览量突破 10 万；账号粉丝增长至 8675、全网粉丝超 1 万，获赞与收藏合计 21.6 万。</li>
+          <li>将内容划分为热点、教程、提示词与工具测评三类，围绕标题、封面、内容形式及发布时间开展 5 轮对照测试，并结合曝光、互动、收藏和转粉数据持续优化。</li>
+          <li>搭建并运营 4 个单群约 500 人的 AI 设计垂类社群，沉淀高频需求并迭代选题和运营策略。</li></ul></div></article>
+        <article class="job"><time>2025.09 — 2026.06</time><div><h4>建筑与城规学院新媒体部门<small>部门成员</small></h4><ul>
+          <li>独立完成 20＋篇公众号内容排版与 10＋篇原创文稿，关注信息结构、阅读节奏和视觉一致性。</li>
+          <li>参与活动海报与传播物料设计，并承担视频剪辑和内容包装，支持学院重点活动的线上传播。</li>
+          <li>在协作中积累内容策划、跨角色沟通和节点推进经验，能够独立完成任务并按期交付。</li></ul></div></article>
+      </div></section>
+    <div class="grid2 block" style="margin-top:48px">${fig('me-photo',['本人','建筑学习背景，现在专注 AI × 设计。'])}${fig('me-cover',['主视觉','原个人网站首页插画。'])}</div>`;
+}
+function projectHTML(s){
+  const p = s.p;
+  const app = p.app.map((a,n)=>`<section class="block reveal"><div class="eyebrow">${n ? '02 · 续' : '02 / Approach · 我做了什么'}</div><h2>${a.h}</h2><p>${a.t}</p>
+      ${a.imgs ? `<div class="grid3">${a.imgs.map(k=>`<figure class="fig" style="margin:0">${pic(k)}</figure>`).join('')}</div><p style="font-size:13px;margin-top:10px"><b style="color:var(--ink)">${a.cap[0]}</b>　${a.cap[1]}</p>` : fig(a.img, a.cap, a.tall ? 'tall' : '')}</section>`).join('');
+  const o = p.out;
+  return `<div class="eyebrow reveal" style="--d:0">${p.no}</div>
+    <h1 class="h1 reveal" id="ptitle" style="--d:1">${p.zh}</h1>
+    <div class="sub reveal" style="--d:2">${p.en}</div>
+    <p class="lead reveal" style="--d:3">${p.lead}</p>
+    <div class="tags reveal" style="--d:4">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="btns reveal" style="--d:5"><a class="btn" href="${p.link}" target="_blank" rel="noopener">原项目页（含演示视频） ↗</a>${p.demo ? `<a class="btn ghost" href="${p.demo}" target="_blank" rel="noopener">体验完整产品 ↗</a>` : ''}</div>
+    <div class="reveal" style="--d:6">${fig(p.hero)}</div>
+    <div class="dl reveal" style="--d:7">${p.meta.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>
+    <section class="block reveal"><div class="eyebrow">01 / Context · 用户痛点与背景</div><h2>${p.ctx.h}</h2><p>${p.ctx.t}</p>
+      <div class="cards">${p.ctx.pains.map((x,n)=>`<div class="card"><small>${pad(n+1)}</small><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></section>
+    ${app}
+    <section class="block reveal"><div class="eyebrow">03 / Outcome · 最终效果</div><h2>${o.h}</h2><p>${o.t}</p>
+      ${o.narrow ? `<div style="max-width:340px">${fig(o.img,o.cap)}</div>` : fig(o.img, o.cap, o.tall ? 'tall' : '')}
+      <div class="stats">${o.stats.map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></section>
+    ${p.more.length ? `<section class="block reveal"><div class="eyebrow">More screens</div><h2>更多界面</h2><div class="grid2">${p.more.map(k=>`<figure class="fig" style="margin:0">${pic(k)}</figure>`).join('')}</div></section>` : ''}`;
+}
+function contentHTML(){
+  const ct = Array.from({length:12},(_,n)=>`ct-${pad(n+1)}`);
+  return `<div class="eyebrow reveal" style="--d:0">Content & Community Operations</div>
+    <h1 class="h1 reveal" id="ptitle" style="--d:1"><em>内容运营</em>Content</h1>
+    <p class="lead reveal" style="--d:2">从 0 到 1 负责小红书 AI 账号的用户分析、内容定位、选题策划、内容生产与数据复盘。内容分为热点、教程、提示词与工具测评三类，围绕标题、封面、内容形式和发布时间做了 5 轮对照测试。</p>
+    <div class="stats">${[['200+','原创笔记'],['10 万+','多篇单篇浏览'],['8675','账号粉丝'],['1 万+','全网粉丝'],['21.6万','获赞与收藏']].map((s,n)=>`<div class="stat reveal" style="--d:${n+3}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+    <div class="btns reveal" style="--d:6"><a class="btn" href="${XHS}" target="_blank" rel="noopener">小红书主页 ↗</a></div>
+    <section class="block reveal"><div class="eyebrow">Content operations</div><h2>AI 内容运营成果</h2><p>横向滑动查看，点击放大。</p>
+      <div class="strip">${ct.map((k,n)=>`<div class="phone">${pic(k)}<span>${CONTENT[n] || '小红书内容运营案例 ' + pad(n-2)}</span></div>`).join('')}</div></section>
+    <section class="block reveal"><div class="eyebrow">Community operations</div><h2>AI 学习社群运营</h2><p>搭建并运营 AI 设计垂类社群，通过内容分发、用户答疑及评论、私信与社群反馈，沉淀高频需求，再反过来迭代选题和运营策略。</p>
+      <div class="strip">${GROUPS.map((g,n)=>`<div class="phone">${pic('gp-'+pad(n+1))}<span>${g[0]} · ${g[1]}</span></div>`).join('')}</div></section>`;
+}
+function workflowHTML(){
+  return `<div class="eyebrow reveal" style="--d:0">AI Workflow · Prompt Strategy</div>
+    <h1 class="h1 reveal" id="ptitle" style="--d:1"><em>AI 工作流</em>Workflow</h1>
+    <p class="lead reveal" style="--d:2">把高频的内容与设计工作方法整理成四个可复用、可安装的自定义 AI Skill，每个都写清楚适用场景、输入、处理逻辑、输出，以及人必须介入的地方。</p>
+    <div class="btns reveal" style="--d:3"><a class="btn" href="${GH}/ai-simplify-skills" target="_blank" rel="noopener">GitHub · ai-simplify-skills ↗</a></div>
+    <div class="grid2 block" style="margin-top:36px">${SKILLS.map((s,n)=>`<article class="skill reveal" style="--d:${n+4}"><small>${s.k}</small><h4>${s.t}</h4><p>${s.i}</p>
+      <dl>${s.b.map(b=>`<dt>${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl><div class="note">${s.n}</div></article>`).join('')}</div>
+    <section class="block reveal"><div class="eyebrow">Prompt strategy</div><h2>AI.Simplify 提示词集合</h2><p>面向建筑效果图、分析图与展板的提示词合集，也是图片反推插件用来评测和校准输出的方法资产。这里选了 8 页。</p>
+      <div class="grid2">${PROMPTS.map(k=>`<figure class="fig" style="margin:0">${pic(k)}</figure>`).join('')}</div></section>`;
+}
+function designHTML(){
+  return `<div class="eyebrow reveal" style="--d:0">Design Portfolio</div>
+    <h1 class="h1 reveal" id="ptitle" style="--d:1"><em>设计表达</em>Design</h1>
+    <p class="lead reveal" style="--d:2">建筑学习阶段的设计作品集选页：分析图、总平面、剖面、效果图与展板排版。点击任意一页可放大查看。</p>
+    <div class="grid2" style="margin-top:32px">${DESIGN.map((k,n)=>`<figure class="fig reveal" style="--d:${Math.min(n,8)+3};margin:0">${pic(k)}<figcaption>设计作品集 · 第 ${n+1} 页</figcaption></figure>`).join('')}</div>`;
+}
+function contactHTML(){
+  return `<div class="eyebrow reveal" style="--d:0">Say hi</div>
+    <h1 class="h1 reveal" id="ptitle" style="--d:1"><em>联系我</em>Contact</h1>
+    <p class="lead reveal" style="--d:2">有项目、难题，或只是想打个招呼？可以在这些地方找到我。</p>
+    <div class="links">
+      <a class="link reveal" style="--d:3" href="${XHS}" target="_blank" rel="noopener"><b>小红书</b><span>AI.Simplify ↗</span></a>
+      <a class="link reveal" style="--d:4" href="${GH}" target="_blank" rel="noopener"><b>GitHub</b><span>jinyang-simplify ↗</span></a>
+      <a class="link reveal" style="--d:5" href="${SITE}/downloads/%E6%9D%A8%E9%87%91-AI%E4%BA%A7%E5%93%81%E8%BF%90%E8%90%A5%E7%AE%80%E5%8E%86.pdf" target="_blank" rel="noopener"><b>简历</b><span>杨金 · AI 产品运营（PDF） ↗</span></a>
+      <a class="link reveal" style="--d:6" href="${SITE}/#contact" target="_blank" rel="noopener"><b>留言墙</b><span>aisimplify.design ↗</span></a>
+    </div>
+    <div class="split block" style="margin-top:48px">
+      <div class="reveal"><div class="eyebrow">Based in</div><h2>重庆 · 中国</h2><p style="font-size:15px;line-height:1.85;color:var(--ink-2)">产品 / 内容 / AI。关注 AI 怎样让设计变得更加简单。</p></div>
+      <figure class="fig reveal" style="margin:0;max-width:320px;justify-self:end"><div class="portrait">${pic('me-line')}</div></figure>
+    </div>`;
+}
+function sectionHTML(i){
+  const s = S[i];
+  const body = s.type === 'about' ? aboutHTML() : s.type === 'project' ? projectHTML(s) : s.type === 'content' ? contentHTML()
+    : s.type === 'workflow' ? workflowHTML() : s.type === 'design' ? designHTML() : contactHTML();
+  const prev = S[(i - 1 + N) % N], next = S[(i + 1) % N];
+  return `${body}
+    <nav class="pager reveal">
+      <button data-go="${(i-1+N)%N}"><small>← 上一页</small><b>${prev.tab} · ${prev.en}</b></button>
+      <button data-go="${(i+1)%N}"><small>下一页 →</small><b>${next.tab} · ${next.en}</b></button>
+    </nav>`;
+}
+let io = null;
+function fill(i){
+  const s = S[i];
+  paper.style.setProperty('--c', s.hex);
+  ptab.innerHTML = `<i>${pad(i+1)}</i>${s.tab}`;
+  content.innerHTML = sectionHTML(i);
+  pbody.scrollTop = 0;
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root:pbody, rootMargin:'0px 0px -6% 0px' });
+  content.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+/* ---------- pull out / put back ---------- */
+const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+let busy = false;
+function insetFrom(r){
+  const p = paper.getBoundingClientRect();
+  const t = Math.max(0, r.top - p.top), l = Math.max(0, r.left - p.left);
+  const b = Math.max(0, p.bottom - r.bottom), rr = Math.max(0, p.right - r.right);
+  if (t + b >= p.height - 20 || l + rr >= p.width - 20) return 'inset(40% 40% 40% 40% round 12px)';
+  return `inset(${t}px ${rr}px ${b}px ${l}px round 12px)`;
+}
+async function openSection(i){
+  if (busy) return;
+  if (state.reading >= 0) return switchTo(i);
+  busy = true;
+  if (!state.open) { setOpen(true); await wait(520); }
+  state.hover = -1; state.pulled = i; layout();
+  await wait(380);
+  const r = sheets[i].getBoundingClientRect();
+  fill(i);
+  reader.hidden = false;
+  const from = insetFrom(r);
+  sheets[i].classList.add('gone');
+  stage.classList.add('dim');
+  veil.animate([{opacity:0},{opacity:1}], {duration:600, easing:'ease-out', fill:'both'});
+  await paper.animate([{clipPath:from, opacity:.6},{clipPath:'inset(0px 0px 0px 0px round 0px)', opacity:1}], {duration: reduce ? 1 : 760, easing:'cubic-bezier(.16,1,.3,1)'}).finished;
+  state.reading = i; busy = false;
+  stage.classList.add('reading');
+  $('#closeBtn').focus({preventScroll:true});
+}
+async function closeReader(){
+  if (busy || state.reading < 0) return;
+  busy = true;
+  stage.classList.remove('reading');
+  const i = state.reading, r = sheets[i].getBoundingClientRect();
+  content.querySelectorAll('.reveal').forEach(el => el.classList.remove('in'));
+  stage.classList.remove('dim');
+  veil.animate([{opacity:1},{opacity:0}], {duration:520, easing:'ease-in', fill:'both'});
+  await paper.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)', opacity:1},{clipPath:insetFrom(r), opacity:.7}], {duration: reduce ? 1 : 560, easing:'cubic-bezier(.65,0,.35,1)'}).finished;
+  reader.hidden = true;
+  sheets[i].classList.remove('gone');
+  state.reading = -1; state.pulled = -1; layout();
+  await wait(300);
+  busy = false;
+  sheets[i].focus({preventScroll:true});
+}
+async function switchTo(i){
+  if (busy || i === state.reading) return;
+  busy = true;
+  const dir = ((i - state.reading + N) % N) <= N/2 ? 1 : -1;
+  const out = content.animate([{opacity:1, transform:'none'},{opacity:0, transform:`translateX(${-40*dir}px)`}], {duration:220, easing:'ease-in', fill:'forwards'});
+  await out.finished;
+  sheets[state.reading].classList.remove('gone');
+  state.pulled = i; layout(); sheets[i].classList.add('gone');
+  state.reading = i;
+  fill(i); out.cancel();
+  content.animate([{opacity:0, transform:`translateX(${40*dir}px)`},{opacity:1, transform:'none'}], {duration:520, easing:'cubic-bezier(.16,1,.3,1)'});
+  busy = false;
+}
+$('#closeBtn').addEventListener('click', closeReader);
+veil.addEventListener('click', closeReader);
+$('#prevBtn').addEventListener('click', () => switchTo((state.reading - 1 + N) % N));
+$('#nextBtn').addEventListener('click', () => switchTo((state.reading + 1) % N));
+content.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) return switchTo(+go.dataset.go);
+  const p = e.target.closest('.pic'); if (p) zoom(p);
+});
+
+/* ---------- lightbox ---------- */
+let lb = null;
+function zoom(btn){
+  const img = btn.querySelector('img'), r = img.getBoundingClientRect();
+  const ar = img.naturalWidth / img.naturalHeight || r.width / r.height;
+  const mw = innerWidth * .92, mh = innerHeight * .92;
+  let w = Math.min(mw, img.naturalWidth || mw), h = w / ar;
+  const tall = h > mh * 1.6;               // very tall screens scroll instead of shrinking
+  if (h > mh && !tall) { h = mh; w = h * ar; }
+  const L = (innerWidth - w) / 2, T = tall ? innerHeight * .04 : (innerHeight - h) / 2;
+  lb = document.createElement('div'); lb.className = 'lightbox';
+  const big = new Image(); big.src = btn.dataset.full; big.alt = '';
+  Object.assign(big.style, {width:w+'px', height:h+'px'});
+  if (tall) { const sp = document.createElement('div'); sp.style.height = (T * 2 + h) + 'px'; lb.appendChild(sp); }
+  lb.appendChild(big); document.body.appendChild(lb);
+  // start from the clipped thumbnail's visible top
+  const s = r.width / w;
+  big.animate([{transform:`translate(${r.left}px,${r.top}px) scale(${s})`},{transform:`translate(${L}px,${T}px) scale(1)`}], {duration:reduce?1:620, easing:'cubic-bezier(.16,1,.3,1)', fill:'forwards'});
+  img.style.visibility = 'hidden';
+  requestAnimationFrame(() => lb.classList.add('in'));
+  lb.addEventListener('click', () => unzoom(img, big, L, T, w));
+}
+function unzoom(img, big, L, T, w){
+  const r = img.getBoundingClientRect(), box = lb, sc = box.scrollTop; lb = null;
+  box.classList.remove('in');
+  big.animate([{transform:`translate(${L}px,${T}px) scale(1)`},{transform:`translate(${r.left}px,${r.top + sc}px) scale(${r.width / w})`}], {duration:reduce?1:480, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards'})
+    .finished.then(() => { img.style.visibility = ''; box.remove(); });
+}
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (lb) return lb.click();
+    if (state.reading >= 0) return closeReader();
+    if (state.open) setOpen(false);
+  }
+  if (state.reading >= 0 && !lb) {
+    if (e.key === 'ArrowRight') switchTo((state.reading + 1) % N);
+    if (e.key === 'ArrowLeft') switchTo((state.reading - 1 + N) % N);
+  }
+});
+})();
+</script>
+
+</body></html>

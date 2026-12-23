@@ -1,0 +1,409 @@
+/* CSS dimensions are shared by every panel, so the paper and boards meet edge to edge. */
+.folio-solid {
+  --volume-span: min(78vw, calc((100svh - 152px) * 1.25), 1000px);
+  --volume-depth: clamp(10px, calc(var(--volume-span) * .03), 30px);
+  --volume-board: clamp(2px, calc(var(--volume-span) * .005), 5px);
+  --volume-half: calc(var(--volume-depth) * .5);
+  --volume-light-front: 1;
+  --volume-light-back: .87;
+  --volume-light-head: 1;
+  --volume-light-tail: .82;
+  --volume-light-left: .97;
+  --volume-light-right: .82;
+  position: relative;
+  width: var(--volume-span);
+  aspect-ratio: 1.65;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--ink);
+  color-scheme: light;
+}
+
+.folio-solid.is-closed {
+  --volume-span: min(59vw, calc((100svh - 150px) * .77), 465px);
+  --volume-depth: clamp(19px, calc(var(--volume-span) * .094), 44px);
+  --volume-board: clamp(2px, calc(var(--volume-span) * .011), 5px);
+  aspect-ratio: .825;
+}
+
+.volume-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--layer-center));
+  pointer-events: none;
+}
+
+.volume-lower-case {
+  --layer-depth: var(--volume-board);
+  --layer-center: calc((var(--volume-board) - var(--volume-depth)) * .5);
+}
+
+.volume-upper-case {
+  --layer-depth: var(--volume-board);
+  --layer-center: calc((var(--volume-depth) - var(--volume-board)) * .5);
+}
+
+.volume-paper {
+  --layer-depth: calc(var(--volume-depth) - var(--volume-board));
+  --layer-center: calc(var(--volume-board) * .5);
+  inset: 1.15% 1% 1.85%;
+}
+
+.is-closed .volume-paper {
+  --layer-depth: calc(var(--volume-depth) - var(--volume-board) * 2);
+  --layer-center: 0px;
+  inset: .85% 1.5% .95% .5%;
+}
+
+.volume-plane, .volume-edge, .volume-inserts, .volume-printing, .volume-bound-spine {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Each side turns about its own midpoint. The two ends then lie at +/- half the layer depth. */
+.volume-plane {
+  inset: 0;
+  background: #a69b7e url(assets/linen-olive.jpg) 50% 50% / 290px;
+}
+
+.volume-up {
+  transform: translateZ(calc(var(--layer-depth) * .5));
+  filter: brightness(var(--volume-light-front));
+}
+
+.volume-down {
+  transform: rotateY(180deg) translateZ(calc(var(--layer-depth) * .5));
+  filter: brightness(var(--volume-light-back));
+}
+
+.volume-edge-left, .volume-edge-right {
+  top: 0;
+  height: 100%;
+  width: var(--layer-depth);
+}
+
+.volume-edge-left {
+  left: calc(var(--layer-depth) * -.5);
+  transform: rotateY(-90deg);
+  filter: brightness(var(--volume-light-left));
+}
+
+.volume-edge-right {
+  right: calc(var(--layer-depth) * -.5);
+  transform: rotateY(90deg);
+  filter: brightness(var(--volume-light-right));
+}
+
+.volume-edge-head, .volume-edge-tail {
+  left: 0;
+  width: 100%;
+  height: var(--layer-depth);
+}
+
+.volume-edge-head {
+  top: calc(var(--layer-depth) * -.5);
+  transform: rotateX(90deg);
+  filter: brightness(var(--volume-light-head));
+}
+
+.volume-edge-tail {
+  bottom: calc(var(--layer-depth) * -.5);
+  transform: rotateX(-90deg);
+  filter: brightness(var(--volume-light-tail));
+}
+
+/* Cloth is wrapped over each millboard edge. Paper signatures meet the darker turned-in cloth. */
+.volume-edge {
+  --grain-direction: 0deg;
+  background: linear-gradient(var(--grain-direction), #695e49aa, #c2b99f50 30%, #9e947b11 63%, #675c4899),
+              #a39777 url(assets/linen-olive.jpg) center / 245px;
+}
+
+.volume-edge-left, .volume-edge-right {
+  --grain-direction: 90deg;
+}
+
+.volume-paper > .volume-plane {
+  background: #e3dac3 url(assets/paper-ivory.jpg) center / 300px;
+}
+
+.volume-paper > .volume-edge {
+  background:
+    linear-gradient(var(--grain-direction), #74684931, #fffbdf0d 29%, #f9f3d80f 71%, #8e805837),
+    repeating-linear-gradient(var(--grain-direction), #c2b79a 0, #e5dcc1 .7px, #f1ead6 1.25px, #bdb298 1.8px, #e7deca 2.45px, #d2c6ac 3.5px),
+    #e3dac3;
+}
+
+/* The two text blocks meet above the hinge at head and tail of the open codex. */
+.folio-solid:not(.is-closed) .volume-paper > :is(.volume-edge-head, .volume-edge-tail)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 47%, #96896b3d 49%, #7c7052aa 49.8%, #efe9d3 50.12%, #9c8f7179 50.55%, transparent 53%);
+}
+
+.volume-exterior {
+  box-shadow: inset 0 0 0 1px #b5aa8a, inset 0 0 0 3px #8d8468;
+  background-image: linear-gradient(115deg, #f0ead52e, transparent 49%, #60553e1f), url(assets/linen-olive.jpg);
+}
+
+.volume-exterior::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border: 1px dashed #665e496b;
+  border-radius: 2px;
+}
+
+.volume-case-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 47.8%;
+  width: 4.4%;
+  background: linear-gradient(90deg, #6a604922, #5c523a7a 12%, #eddfb755 19%, #a69b7929 44%, #d4c7a44a 64%, #746a5066 84%, #d6cba353 92%, #8d816223);
+  border-inline: 1px solid #8a806635;
+}
+
+.is-closed .volume-case-seam {
+  left: auto;
+  right: 0%;
+  width: 8%;
+}
+
+.volume-case-mark {
+  position: absolute;
+  left: 25%;
+  top: 77%;
+  width: 6.4%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: url(assets/brand.svg) center / 72% no-repeat;
+  border: 1px solid #51594a;
+  border-radius: 50%;
+  opacity: .68;
+  mix-blend-mode: multiply;
+}
+
+.is-closed .volume-case-mark {
+  width: 12.8%;
+  left: 48%;
+}
+
+.volume-printing, .volume-inserts {
+  inset: 0;
+}
+
+.volume-printing {
+  transform: translateZ(calc(var(--volume-half) + .2px));
+  filter: brightness(var(--volume-light-front));
+}
+
+.volume-insert-front {
+  transform: translateZ(1px);
+  filter: brightness(var(--volume-light-front));
+}
+
+.volume-insert-back {
+  transform: translateZ(.82px) rotateY(180deg);
+  filter: brightness(var(--volume-light-back));
+}
+
+.volume-skin, .volume-cover-frame {
+  --u: 1cqw;
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  font-family: var(--ui);
+}
+
+.volume-skin button, .volume-cover-frame button {
+  pointer-events: none;
+}
+
+.volume-cover-frame > .front-cover {
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform: none;
+  box-shadow: none;
+  transition: none;
+  border-radius: 0;
+}
+
+/* Reuse the open spread's typographic grid to print the case label at its real size. */
+.volume-cover-frame.volume-single-cover, .is-closed .volume-accessories {
+  right: auto;
+  width: 200%;
+  left: -100%;
+}
+
+.volume-cover-frame .cover-action, .volume-skin .plate-view,
+.volume-skin .study-open-label, .volume-skin .mobile-mini {
+  display: none;
+}
+
+.volume-insert-back .volume-accessories {
+  transform: scaleX(-1);
+}
+
+.is-closed .volume-insert-back .volume-accessories {
+  left: 0;
+}
+
+.volume-insert-back .tab, .volume-insert-back .tab[aria-current=true] {
+  color: transparent;
+}
+
+.volume-insert-back .loose-marker span,
+.volume-insert-back .sample-peek img {
+  visibility: hidden;
+}
+
+.volume-insert-back .binder {
+  filter: brightness(.78);
+}
+
+.is-closed .volume-accessories .bookmark {
+  left: 74%;
+}
+
+.volume-bound-spine {
+  left: calc(var(--volume-half) * -1);
+  top: 0;
+  height: 100%;
+  width: var(--volume-depth);
+  transform: translateX(-.2px) rotateY(-90deg);
+  filter: brightness(var(--volume-light-left));
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(90deg, #5d523ea8, #d4c8a074 25%, #bcb39324 51%, #665d4478),
+    #a49b7f url(assets/linen-olive.jpg) center / 260px;
+  border-block: 1px solid #665e4399;
+}
+
+.volume-bound-spine span {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font: italic 500 calc(var(--volume-depth) * .49)/1 var(--serif);
+  color: #424a43;
+  letter-spacing: .065em;
+  text-shadow: 0 1px #e1d5b887;
+}
+
+.volume-bound-spine::before, .volume-bound-spine::after {
+  content: "";
+  position: absolute;
+  inset: 14% 12% auto;
+  height: 4px;
+  border-block: 1px solid #796f5394;
+}
+
+.volume-bound-spine::after {
+  top: auto;
+  bottom: 14%;
+}
+
+/* Reading on a phone uses a single leaf. The physical object always has its full spread. */
+@media (max-width: 600px) {
+  .folio-solid { --volume-span: min(81vw, calc((100svh - 136px) * 1.25)); }
+  .folio-solid.is-closed { --volume-span: min(65vw, calc((100svh - 136px) * .77)); }
+  .volume-skin .left-page { left: 2.1%; width: 47.9%; }
+  .volume-skin .stack-left { left: 1%; width: 48.5%; }
+  .volume-skin .gutter, .volume-skin .under-sheet-cool, .volume-skin .sample-peek,
+  .volume-skin .fern-hand { display: block; }
+  .volume-skin .tab { height: 6.6cqw; width: 100%; padding-right: .8cqw; font-size: 1.5cqw; }
+  .volume-skin .under-sheet-sand { inset: .3% 2.6% -.3% 2.2%; }
+  .volume-skin .index-peek { left: 23%; width: 23%; }
+  .volume-skin .binder { left: -4.3%; width: 8.8%; top: 22.1%; }
+  .volume-skin .loose-marker { left: 26%; }
+  .volume-skin .fern-paper { height: 43%; bottom: 4.1%; }
+  .volume-skin .fern-slip { right: 3.2%; bottom: 5.5%; height: 49%; }
+  .volume-skin .plant-tape { bottom: 17%; }
+  .volume-skin .front-subtitle { font-size: 2.85cqw; }
+  .volume-skin .intro-note { font-size: 1.44cqw; line-height: 1.48; }
+  .volume-skin .paper-head { font-size: .9cqw; }
+  .volume-skin .intro-index { font-size: 1cqw; }
+  .volume-skin .study-prose { font-size: calc(var(--u) * 1.55); }
+  .volume-skin .study-running { font-size: calc(var(--u) * .99); }
+  .volume-skin .study-colophon { font-size: calc(var(--u) * 1.06); }
+  .volume-skin .study-art-caption > span { font-size: calc(var(--u) * 1.04); }
+  .volume-skin .study-kicker { font-size: calc(var(--u) * .93); }
+}
+
+.volume-printing a[data-card] { pointer-events: auto; }
+.volume-stationary, .volume-turn-sheet, .volume-turn-front, .volume-turn-back {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.volume-stationary {
+  transform: translateZ(calc(var(--volume-half) + .4px));
+  backface-visibility: hidden;
+}
+.volume-turn-sheet {
+  transform-style: preserve-3d;
+  transform-origin: center;
+}
+.volume-turn-front, .volume-turn-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.volume-turn-back { transform: rotateY(180deg); }
+
+/* The outside back board occupies the left half of the unfolded case. */
+.rear-paper-file {
+  position: absolute;
+  left: 7.1%;
+  top: 23%;
+  width: 31%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(1px 2px 2px #312b234b);
+  container-type: inline-size;
+}
+.is-closed .rear-paper-file { left: 14.2%; width: 62%; }
+.rear-bookbinders-cut {
+  display: block;
+  padding: 6% 8% 10%;
+  background: linear-gradient(96deg,#c3ad8a4f,transparent 32%,#fff6dc5e 49%,#af977358 50%,transparent 55%),url(assets/paper-ivory.jpg) center/240px;
+  clip-path: polygon(0 1%,43% 2%,99% 0,100% 47%,99% 96%,95% 94%,88% 97%,84% 96%,77% 98%,73% 95%,68% 96%,61% 94%,58% 96%,52% 94%,46% 97%,39% 95%,34% 97%,30% 95%,23% 97%,15% 96%,10% 98%,4% 97%,0 100%,1% 51%);
+  color: #3a3d31;
+}
+.rear-bookbinders-cut small {
+  display: block;
+  border-block: 1px solid #6a6958;
+  padding: 1.2% 0;
+  font: 500 3.6cqi/1.2 var(--mono);
+  letter-spacing: .105em;
+}
+.rear-bookbinders-cut b { display: block; margin: 2% 0; font: 600 9.2cqi/.99 var(--serif); }
+.rear-bookbinders-cut > span { display: block; column-count: 2; column-gap: 5%; font: 4cqi/1.2 var(--text); }
+.rear-pencil-slip {
+  position: absolute;
+  bottom: -17%;
+  right: -9%;
+  padding: 3.5% 5%;
+  color: #e3e7d7;
+  background: linear-gradient(130deg,#7487875e,#47606d40),url(assets/ink-indigo.jpg) 45% 72%/140px;
+  box-shadow: 1px 2px 2px #322c2642;
+  font: 7.5cqi/1.2 var(--script);
+  transform: rotate(11deg);
+}
+.rear-proof-clip {
+  position: absolute;
+  bottom: -12%;
+  right: -4%;
+  width: 6%;
+  height: 42%;
+  border: 1.1cqi solid #848574;
+  border-radius: 40%;
+  transform: rotate(14deg);
+  box-shadow: inset .32cqi 0 0 #eee8cc,.3cqi .45cqi .3cqi #302c24;
+}
