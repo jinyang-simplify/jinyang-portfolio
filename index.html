@@ -12,7 +12,7 @@
         document.documentElement.dataset.instantAnchor = 'projects'
       }
     </script>
-    <link rel="stylesheet" href="./src/styles.css?v=portfolio-20261223-en" />
+    <link rel="stylesheet" href="./src/styles.css?v=portfolio-20261223-skills" />
     <title>杨金｜AI 产品运营与内容创作</title>
   </head>
   <body>
@@ -171,15 +171,80 @@
           </div>
         </section>
 
-        <section class="section reveal" id="skills">
+        <section class="section reveal" id="skills" lang="en" aria-labelledby="skills-heading">
           <div class="container">
-            <h2 class="section-title"><span>我的</span> <strong>能力</strong></h2>
+            <h2 class="section-title" id="skills-heading"><strong>My Skills</strong></h2>
             <div class="skill-grid">
-              <button class="skill-card skill-card-link community-trigger" type="button" data-gallery="content" data-community-index="0" aria-label="查看 AI 内容运营案例"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h21l7 7v25H10z"></path><path d="M30 8v8h8M16 22h16M16 28h16M16 34h10"></path><path d="m34 30 5-5 3 3-5 5-4 1z"></path></svg></span><strong>AI 内容运营</strong><span class="skill-card-action">查看案例 ↗</span></button>
-              <button class="skill-card skill-card-link community-trigger" type="button" data-gallery="community" data-community-index="0" aria-label="查看社群运营案例"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="7"></circle><circle cx="10" cy="20" r="5"></circle><circle cx="38" cy="20" r="5"></circle><path d="M11 39c1-9 6-14 13-14s12 5 13 14M3 38c.5-6 3-10 8-11M45 38c-.5-6-3-10-8-11"></path></svg></span><strong>社群运营</strong><span class="skill-card-action">查看案例 ↗</span></button>
-              <button class="skill-card skill-card-link community-trigger" type="button" data-gallery="workflow" data-community-index="0" aria-label="查看 AI 工作流案例"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="14" width="20" height="20" rx="3"></rect><path d="M20 20h8v8h-8zM19 5v9M29 5v9M19 34v9M29 34v9M5 19h9M5 29h9M34 19h9M34 29h9"></path></svg></span><strong>AI 工作流</strong><span class="skill-card-action">查看流程 ↗</span></button>
-              <button class="skill-card skill-card-link community-trigger" type="button" data-gallery="prompt" data-community-index="0" aria-label="查看 Prompt 策略案例"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v24H23l-8 6v-6H8z"></path><path d="m19 17-5 5 5 5M29 17l5 5-5 5M26 15l-4 14"></path></svg></span><strong>Prompt 策略</strong><span class="skill-card-action">查看案例 ↗</span></button>
-              <button class="skill-card skill-card-link community-trigger" type="button" data-gallery="design" data-community-index="0" aria-label="查看设计表达作品集"><span class="skill-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 5 17 9-17 9-17-9zM7 14v20l17 9 17-9V14M24 23v20"></path><path d="m14 29 5 3v5l-5-3zM29 27l6-3v9l-6 3z"></path></svg></span><strong>设计表达</strong><span class="skill-card-action">查看作品 ↗</span></button>
+              <article class="skill-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/skills/content.webp" alt="" width="680" height="400" loading="lazy" />
+                  </div>
+                  <h3>AI Content</h3>
+                </div>
+                <p>I teach AI design through posts and short videos.</p>
+                <ul class="resource-stats"><li>3 platforms</li><li>300+ posts</li></ul>
+                <button class="skill-action community-trigger" type="button" data-gallery="content" data-community-index="0" aria-haspopup="dialog" aria-label="View examples — AI Content">
+                  View examples
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+              </article>
+              <article class="skill-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/skills/community.webp" alt="" width="680" height="400" loading="lazy" />
+                  </div>
+                  <h3>Community</h3>
+                </div>
+                <p>I run groups where designers learn AI together.</p>
+                <ul class="resource-stats"><li>WeChat</li><li>Group Q&A</li></ul>
+                <button class="skill-action community-trigger" type="button" data-gallery="community" data-community-index="0" aria-haspopup="dialog" aria-label="View groups — Community">
+                  View groups
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+              </article>
+              <article class="skill-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/skills/workflow.webp" alt="" width="680" height="400" loading="lazy" />
+                  </div>
+                  <h3>AI Workflows</h3>
+                </div>
+                <p>I build AI tools for writing and 3D modeling.</p>
+                <ul class="resource-stats"><li>4 skills</li><li>SketchUp</li></ul>
+                <button class="skill-action community-trigger" type="button" data-gallery="workflow" data-community-index="0" aria-haspopup="dialog" aria-label="View workflows — AI Workflows">
+                  View workflows
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+              </article>
+              <article class="skill-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/skills/prompt.webp" alt="" width="680" height="400" loading="lazy" />
+                  </div>
+                  <h3>Prompt Design</h3>
+                </div>
+                <p>I turn reference images into reusable prompts.</p>
+                <ul class="resource-stats"><li>68 pages</li><li>AI imagery</li></ul>
+                <button class="skill-action community-trigger" type="button" data-gallery="prompt" data-community-index="0" aria-haspopup="dialog" aria-label="View prompts — Prompt Design">
+                  View prompts
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+              </article>
+              <article class="skill-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/skills/design.webp" alt="" width="680" height="400" loading="lazy" />
+                  </div>
+                  <h3>Visual Design</h3>
+                </div>
+                <p>I explain buildings through plans and renders.</p>
+                <ul class="resource-stats"><li>29 pages</li><li>Architecture</li></ul>
+                <button class="skill-action community-trigger" type="button" data-gallery="design" data-community-index="0" aria-haspopup="dialog" aria-label="View portfolio — Visual Design">
+                  View portfolio
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+              </article>
             </div>
           </div>
         </section>

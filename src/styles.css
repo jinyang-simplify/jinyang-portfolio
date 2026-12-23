@@ -67,16 +67,6 @@ img { display: block; max-width: 100%; }
 
 .section-title { margin: 0 0 54px; text-align: center; font-size: clamp(38px, 4vw, 48px); line-height: 1.15; letter-spacing: -.04em; font-weight: 400; }
 .section-title strong { font-weight: 900; }
-.skill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
-.skill-card { aspect-ratio: 1; border: 2px solid #000; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; transition: transform .2s, background .2s, color .2s; }
-.skill-card .skill-icon { width: 66px; height: 66px; display: grid; place-items: center; border: 0; }
-.skill-card .skill-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.skill-card strong { font-size: 18px; }
-.skill-card:hover, .skill-card.active { color: #fff; background: #000; transform: translateY(-6px); }
-.skill-card-link { position: relative; width: 100%; padding: 0; background: #fff; color: inherit; cursor: pointer; }
-.skill-card-action { position: absolute; right: 14px; bottom: 12px; font-size: 10px; font-weight: 800; letter-spacing: .04em; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
-.skill-card-link:hover .skill-card-action, .skill-card-link:focus-visible .skill-card-action { opacity: .72; transform: none; }
-.skill-card-link:focus-visible { color: #fff; background: #000; outline: 3px solid #71717a; outline-offset: 4px; transform: translateY(-6px); }
 
 .dark { background: #000; color: #fff; }
 .dark .section-title { color: #fff; }
@@ -221,8 +211,6 @@ body.community-modal-open { overflow: hidden; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-copy { order: 2; }
   .hero-art { order: 1; width: min(100%, 620px); margin: auto; }
-  .skill-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .skill-card { aspect-ratio: auto; min-height: 170px; }
   .contact-grid { grid-template-columns: 1fr; }
   .project { grid-template-columns: 1fr; gap: 28px; }
   .project.reverse .project-image { order: 0; }
@@ -247,11 +235,6 @@ body.community-modal-open { overflow: hidden; }
   .socials { gap: 12px; }
   .socials > a, .socials > button { width: 48px; height: 48px; }
   .section-title { margin-bottom: 34px; font-size: 36px; }
-  .skill-grid { gap: 12px; }
-  .skill-card { min-height: 142px; gap: 16px; padding: 12px; text-align: center; }
-  .skill-card .skill-icon { width: 50px; height: 50px; }
-  .skill-card strong { font-size: 15px; }
-  .skill-card-action { right: 10px; bottom: 9px; font-size: 9px; opacity: .56; transform: none; }
   .experience-card { grid-template-columns: 38px 1fr; padding: 22px 18px; gap: 14px; }
   .experience-mark { width: 36px; height: 36px; }
   .experience-card h3 { font-size: 17px; }
@@ -669,7 +652,7 @@ body::before {
   font-weight: 500;
   transform: rotate(-1deg);
 }
-#skills .section-title { background: var(--mint); transform: rotate(1deg); }
+#skills .section-title { transform: rotate(1deg); }
 #experience .section-title { background: var(--pink); }
 #projects .section-title { background: var(--orange); transform: rotate(1.2deg); }
 #testimonials .section-title { background: #c7d4ff; }
@@ -678,30 +661,6 @@ body::before {
   background-color: var(--paper);
   background-image: none;
 }
-
-.skill-grid { gap: 18px; }
-.skill-card {
-  position: relative;
-  aspect-ratio: .96;
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  background: var(--paper-white);
-  color: var(--ink);
-  box-shadow: 6px 7px 0 var(--ink);
-  font-family: var(--mono);
-  overflow: visible;
-  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
-}
-.skill-card:nth-child(1) { background: #f8e8ae; transform: rotate(-1.8deg); }
-.skill-card:nth-child(2) { background: #bce5d3; transform: rotate(1.4deg); }
-.skill-card:nth-child(3) { background: #f7b6cf; transform: rotate(-.8deg); }
-.skill-card:nth-child(4) { background: #cbd6ff; transform: rotate(1.8deg); }
-.skill-card:nth-child(5) { background: #f2a98d; transform: rotate(-1.2deg); }
-.skill-card:hover,
-.skill-card.active,
-.skill-card-link:focus-visible { color: var(--ink); filter: saturate(1.08); box-shadow: 11px 12px 0 var(--ink); transform: translate(-4px,-8px) rotate(0); }
-.skill-card .skill-icon { width: 60px; height: 60px; }
-.skill-card-action { right: 9px; bottom: 9px; padding: 4px 7px; border: 1px solid var(--ink); background: var(--ink); color: #fff; opacity: .72; transform: rotate(-2deg); }
 
 .dark { background: transparent; color: var(--ink); }
 .dark .section-title { color: var(--ink); }
@@ -819,7 +778,6 @@ body::before {
   .nav a { min-width: 84px; padding-inline: 11px; }
   .hero-grid { grid-template-columns: minmax(0,.94fr) minmax(390px,1.06fr); gap: 48px; }
   .hero h1 { font-size: clamp(40px,4.4vw,56px); }
-  .skill-grid { grid-template-columns: repeat(3,1fr); }
 }
 
 @media (max-width: 980px) {
@@ -833,7 +791,6 @@ body::before {
   .hero-grid { grid-template-columns: 1fr; gap: 70px; }
   .hero-copy { order: 1; }
   .hero-art { order: 2; width: min(100%,620px); margin: auto; }
-  .skill-grid { grid-template-columns: repeat(2,1fr); }
   .project { padding: 30px; }
   #contact .contact-grid { padding: 44px; }
 }
@@ -861,11 +818,6 @@ body::before {
   .hero-art { padding: 10px; box-shadow: 8px 9px 0 var(--mint); }
   .hero-art img { max-height: 470px; }
   .section-title { margin-bottom: 44px; padding: 7px 13px 9px; font-size: 31px; }
-  .skill-grid { gap: 14px; }
-  .skill-card { min-height: 150px; padding: 14px 8px; box-shadow: 4px 5px 0 var(--ink); }
-  .skill-card .skill-icon { width: 48px; height: 48px; }
-  .skill-card strong { font-size: 13px; }
-  .skill-card-action { font-size: 8px; }
   .experience-list { gap: 24px; }
   .experience-card { grid-template-columns: 38px 1fr; padding: 24px 19px; box-shadow: 6px 7px 0 var(--ink); }
   .experience-card time { grid-column: 2; white-space: normal; }
@@ -2373,18 +2325,18 @@ body::before {
 }
 
 
-/* Interactive portfolio */
+/* Shared project and skill cards */
 .nav a[href="#resources"] { white-space: nowrap; letter-spacing: 0; }
-#resources { padding-block: clamp(60px, 8vh, 100px); }
-#resources .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
+:is(#resources, #skills) { padding-block: clamp(60px, 8vh, 100px); }
+:is(#resources, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
 
-#resources .container { width: min(1480px, 100% - 64px); }
+:is(#resources, #skills) .container { width: min(1480px, 100% - 64px); }
 .resource-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(18px, 1.7vw, 28px);
 }
-.resource-card {
+:is(.resource-card, .skill-card) {
   --accent: #b72561;
   container-type: inline-size;
   font-family: system-ui, sans-serif;
@@ -2417,7 +2369,7 @@ body::before {
 }
 .resource-cover img + img { opacity: 0; transition: opacity .32s ease; }
 .resource-preview h3 { margin: 16px 0 0; font: 750 21px/1.3 system-ui, sans-serif; letter-spacing: -.035em; }
-.resource-card > p {
+:is(.resource-card, .skill-card) > p {
   margin: 0;
   max-width: 25em;
   text-wrap: balance;
@@ -2441,7 +2393,7 @@ body::before {
 }
 .resource-stats li { padding: 4px 1.45cqi; border-radius: 99px; background: #fff4f8; white-space: nowrap; }
 @container (max-width: 275px) {
-  .resource-stats {
+  .resource-card .resource-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: min(100%, 216px);
@@ -2449,7 +2401,7 @@ body::before {
     font-size: 12px;
   }
 }
-.story-button {
+:is(.story-button, .skill-action) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2463,11 +2415,11 @@ body::before {
   line-height: 1.4;
   transition: background .2s ease, border-color .2s ease;
 }
-.resource-card :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+:is(.resource-card, .skill-card) :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media (hover: hover) {
-  .resource-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px #41333335; }
+  :is(.resource-card, .skill-card):hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px #41333335; }
   .resource-preview:hover img + img { opacity: 1; }
-  .story-button:hover { background: #fff4f8; border-color: var(--accent); }
+  :is(.story-button, .skill-action):hover { background: #fff4f8; border-color: var(--accent); }
 }
 html:has(.resource-story[open]) { overflow: hidden; }
 .resource-story {
@@ -2501,19 +2453,57 @@ html:has(.resource-story[open]) { overflow: hidden; }
 .resource-story footer p { margin: 6px 0; font-size: 14px; }
 .resource-story small { font-size: 12px; color: #706870; }
 @media (prefers-reduced-motion: reduce) {
-  .resource-card, .resource-cover img + img, .story-button { transition: none; }
-  .resource-card:hover { transform: none; }
+  :is(.resource-card, .skill-card), .resource-cover img + img, :is(.story-button, .skill-action) { transition: none; }
+  :is(.resource-card, .skill-card):hover { transform: none; }
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   .nav a { min-width: 80px; padding-inline: 10px; }
 }
 @media (max-width: 1259px) {
-  #resources .container { width: min(860px, 100% - 36px); }
+  :is(#resources, #skills) .container { width: min(860px, 100% - 36px); }
   .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .resource-card { padding: 22px; }
+  :is(.resource-card, .skill-card) { padding: 22px; }
 }
 @media (max-width: 700px) {
-  .resource-list { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }
-  .resource-card { padding: 18px; gap: 12px; border-radius: 24px; }
-  .story-button { min-height: 40px; }
+  .resource-list { grid-template-columns: 1fr; }
+  :is(.resource-list, .skill-grid) { max-width: 440px; margin-inline: auto; }
+  :is(.resource-card, .skill-card) { padding: 18px; gap: 12px; border-radius: 24px; }
+  :is(.story-button, .skill-action) { min-height: 40px; }
+}
+
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  --gap: clamp(18px, 1.7vw, 28px);
+  --columns: 5;
+}
+.skill-card {
+  position: relative;
+  flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
+}
+.skill-card > p { max-width: 18em; }
+.skill-card .resource-stats { gap: 7px; font-size: 12px; }
+.skill-card .resource-stats li { padding-inline: 9px; }
+.skill-card .resource-cover img { filter: drop-shadow(0 4px 3px #261c3d1c); }
+.skill-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-card .resource-cover img { transition: transform .3s ease; }
+  .skill-card:hover .resource-cover img { transform: scale(1.05) rotate(-3deg); }
+}
+@media (min-width: 981px) and (max-width: 1259px) {
+  #skills .container { width: min(1060px, 100% - 64px); }
+  .skill-grid { --columns: 3; --gap: 24px; }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  .skill-grid { --columns: 2; --gap: 24px; }
+}
+@media (max-width: 700px) {
+  .skill-grid { --columns: 1; --gap: 24px; }
 }
