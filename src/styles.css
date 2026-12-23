@@ -2503,7 +2503,7 @@ body::before {
 .resource-cover {
   display: grid;
   border-bottom: 2px solid var(--ink);
-  background: #ecebe1;
+  background: #fff;
 }
 .resource-cover img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
 .resource-cover img + img { opacity: 0; transition: opacity .3s ease; }
