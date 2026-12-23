@@ -2376,8 +2376,8 @@ body::before {
 /* Interactive portfolio */
 .nav a[href="#resources"] { white-space: nowrap; letter-spacing: 0; }
 #resources { padding-block: clamp(60px, 8vh, 100px); }
-#resources .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(26px, 4vw, 48px); letter-spacing: -.025em; }
-#resources-heading span { margin-left: .16em; }
+#resources .section-title { margin-bottom: clamp(40px, 6vh, 64px); background: var(--mint); font-size: clamp(20px, 6.7vw, 44px); letter-spacing: -.035em; }
+
 #resources .container { width: min(1480px, 100% - 64px); }
 .resource-list {
   display: grid;
@@ -2387,6 +2387,7 @@ body::before {
 .resource-card {
   --accent: #b72561;
   container-type: inline-size;
+  font-family: system-ui, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2418,28 +2419,35 @@ body::before {
 .resource-preview h3 { margin: 16px 0 0; font: 750 21px/1.3 system-ui, sans-serif; letter-spacing: -.035em; }
 .resource-card > p {
   margin: 0;
-  max-width: 23em;
+  max-width: 25em;
   text-wrap: balance;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.5;
   color: #4c5160;
 }
 .resource-stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   padding: 0;
-  margin: auto 0 0;
+  margin: auto -11px 0;
+  width: calc(100% + 22px);
   list-style: none;
   color: var(--accent);
-  font-size: 12px;
+  font-size: clamp(11px, 3.95cqi, 12px);
+  letter-spacing: -.015em;
   line-height: 1.5;
 }
-.resource-stats li { padding: 4px 7px; border-radius: 99px; background: #fff4f8; white-space: nowrap; }
-@container (max-width: 279px) {
-  .resource-stats { gap: 4px; font-size: 11.5px; }
-  .resource-stats li { padding-inline: 4px; }
+.resource-stats li { padding: 4px 1.45cqi; border-radius: 99px; background: #fff4f8; white-space: nowrap; }
+@container (max-width: 275px) {
+  .resource-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(100%, 216px);
+    gap: 6px;
+    font-size: 12px;
+  }
 }
 .story-button {
   display: inline-flex;
