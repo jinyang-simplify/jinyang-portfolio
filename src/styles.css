@@ -2490,7 +2490,7 @@ body::before {
 #resources-heading span { margin-left: .16em; }
 .resource-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(22px, 2.5vw, 34px);
 }
 .resource-card {
@@ -2523,6 +2523,10 @@ body::before {
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   .nav a { min-width: 80px; padding-inline: 10px; }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resource-card h3 { font-size: 21px; }
 }
 @media (max-width: 700px) {
   .resource-list { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
