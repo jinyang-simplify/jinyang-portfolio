@@ -46,6 +46,17 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll('.reveal').forEach(element => observer.observe(element))
 
+document.querySelectorAll('.story-button').forEach(button => {
+  const story = document.getElementById(button.getAttribute('aria-controls'))
+  button.addEventListener('click', () => story.showModal())
+  story.addEventListener('click', event => {
+    if (event.target !== story) return
+    const rect = story.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) story.close()
+  })
+})
+
 const projectFolders = [...document.querySelectorAll('.project-folder')]
 const projectFolderMotion = window.matchMedia('(min-width: 701px)')
 let projectFolderFrame = 0
