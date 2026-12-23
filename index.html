@@ -12,7 +12,7 @@
         document.documentElement.dataset.instantAnchor = 'projects'
       }
     </script>
-    <link rel="stylesheet" href="./src/styles.css?v=portfolio-20261223-skills" />
+    <link rel="stylesheet" href="./src/styles.css?v=portfolio-20261223-experience" />
     <title>杨金｜AI 产品运营与内容创作</title>
   </head>
   <body>
@@ -249,39 +249,96 @@
           </div>
         </section>
 
-        <section class="section dark reveal" id="experience">
+        <section class="section reveal" id="experience" lang="en" aria-labelledby="experience-heading">
           <div class="container">
-            <h2 class="section-title"><span>我的</span> <strong>经历</strong></h2>
+            <h2 class="section-title" id="experience-heading"><strong>My Experience</strong></h2>
             <div class="experience-list">
               <article class="experience-card">
-                <span class="experience-mark">01</span>
-                <div>
-                  <h3>Meshy（AI 3D 生成平台） <small>AI 产品经理实习生</small></h3>
-                  <p>负责 Meshy 客户端的 AI 3D 小游戏规划，让没有建模经验的玩家也能用一张照片或一句话生成角色，邀请好友联机。</p>
-                  <ul>
-                    <li>独立规划首批 3 款小游戏和 5 款圣诞主题游戏，撰写 MVP 需求文档，设计角色定制、创建房间和邀请好友的流程。</li>
-                    <li>根据概念图整理可复用的 3D 资产清单，先用白模验证玩法和空间布局，再用 Meshy 生成的模型替换白模，统一美术风格。</li>
-                    <li>通过模型减面、贴图压缩和按需加载优化移动端 WebGL 性能，目标是手机端稳定运行在 30 FPS，4G 网络下 5 秒内可玩。</li>
-                    <li>参与客户端 Skill 市场改版，梳理从浏览模板到输入内容、生成结果的流程，优化模板卡片的信息层级、分类入口和操作反馈。</li>
-                  </ul>
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/experience/meshy.webp" width="680" height="400" loading="lazy" alt="" />
+                  </div>
+                  <h3>Meshy</h3>
                 </div>
-                <time>2026.10 — 2027.04（预计）</time>
+                <p>AI Product Manager Intern</p>
+                <div class="experience-date">Oct 2026 – Apr 2027 (est.)</div>
+                <button class="story-button" type="button" aria-haspopup="dialog" aria-controls="role-meshy" aria-label="Meshy details">
+                  Details
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+                <dialog class="resource-story experience-story" id="role-meshy" lang="zh-CN" aria-labelledby="role-meshy-title">
+                  <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
+                  <div class="experience-copy">
+                    <span>2026.10 — 2027.04（预计）</span>
+                    <h3 id="role-meshy-title">Meshy（AI 3D 生成平台）</h3>
+                    <strong>AI 产品经理实习生</strong>
+                    <p>负责 Meshy 客户端的 AI 3D 小游戏规划，让没有建模经验的玩家也能用一张照片或一句话生成角色，邀请好友联机。</p>
+                    <ul>
+                      <li>独立规划首批 3 款小游戏和 5 款圣诞主题游戏，撰写 MVP 需求文档，设计角色定制、创建房间和邀请好友的流程。</li>
+                      <li>根据概念图整理可复用的 3D 资产清单，先用白模验证玩法和空间布局，再用 Meshy 生成的模型替换白模，统一美术风格。</li>
+                      <li>通过模型减面、贴图压缩和按需加载优化移动端 WebGL 性能，目标是手机端稳定运行在 30 FPS，4G 网络下 5 秒内可玩。</li>
+                      <li>参与客户端 Skill 市场改版，梳理从浏览模板到输入内容、生成结果的流程，优化模板卡片的信息层级、分类入口和操作反馈。</li>
+                    </ul>
+                  </div>
+                </dialog>
               </article>
               <article class="experience-card">
-                <span class="experience-mark">02</span>
-                <div>
-                  <h3><a href="https://www.xiaohongshu.com/user/profile/5f6f27cc0000000001003d99" target="_blank" rel="noopener noreferrer" aria-label="小红书账号运营，访问 AI.Simplify 主页（新窗口）">小红书账号运营 · <span style="white-space:nowrap">AI.Simplify ↗</span></a> <small>项目负责人</small></h3>
-                  <p>从零开始运营小红书 AI 知识账号 AI.Simplify，面向设计初学者和 AI 爱好者，独立负责用户调研、选题、制作和数据复盘。</p>
-                  <ul>
-                    <li>累计发布 300 余篇原创笔记，多篇浏览量超过 10 万。小红书粉丝达 1 万，获赞与收藏合计 25 万次。</li>
-                    <li>从建筑和室内设计教程拓展到 Vibe Coding、AI 动画和小游戏。围绕标题、封面、内容形式和发布时间做了 5 轮对照测试，根据收藏和转粉数据调整选题。</li>
-                    <li>运营 4 个 AI 学习社群，每群约 500 人。围绕设计工作流和创意网页组织答疑，把评论、私信和群聊里的高频问题做成教程。</li>
-                    <li>用 Claude Code 搭建 3 个自媒体创作 Skill，串联选题、文案、视觉制作、发布和复盘，将单篇笔记制作时间从 2 小时缩短到 30 分钟。</li>
-                  </ul>
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/experience/simplify.webp" width="680" height="400" loading="lazy" alt="" />
+                  </div>
+                  <h3><a href="https://www.xiaohongshu.com/user/profile/5f6f27cc0000000001003d99" target="_blank" rel="noopener noreferrer" aria-label="AI.Simplify on Xiaohongshu (opens in a new tab)">AI.Simplify ↗</a></h3>
                 </div>
-                <time>2025.11 — 至今</time>
+                <p>Project Lead</p>
+                <div class="experience-date">Nov 2025 – Present</div>
+                <button class="story-button" type="button" aria-haspopup="dialog" aria-controls="role-simplify" aria-label="AI.Simplify details">
+                  Details
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+                <dialog class="resource-story experience-story" id="role-simplify" lang="zh-CN" aria-labelledby="role-simplify-title">
+                  <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
+                  <div class="experience-copy">
+                    <span>2025.11 — 至今</span>
+                    <h3 id="role-simplify-title">小红书账号运营 · AI.Simplify</h3>
+                    <strong>项目负责人</strong>
+                    <p>从零开始运营小红书 AI 知识账号 AI.Simplify，面向设计初学者和 AI 爱好者，独立负责用户调研、选题、制作和数据复盘。</p>
+                    <ul>
+                      <li>累计发布 300 余篇原创笔记，多篇浏览量超过 10 万。小红书粉丝达 1 万，获赞与收藏合计 25 万次。</li>
+                      <li>从建筑和室内设计教程拓展到 Vibe Coding、AI 动画和小游戏。围绕标题、封面、内容形式和发布时间做了 5 轮对照测试，根据收藏和转粉数据调整选题。</li>
+                      <li>运营 4 个 AI 学习社群，每群约 500 人。围绕设计工作流和创意网页组织答疑，把评论、私信和群聊里的高频问题做成教程。</li>
+                      <li>用 Claude Code 搭建 3 个自媒体创作 Skill，串联选题、文案、视觉制作、发布和复盘，将单篇笔记制作时间从 2 小时缩短到 30 分钟。</li>
+                    </ul>
+                  </div>
+                </dialog>
               </article>
-              <article class="experience-card"><span class="experience-mark">03</span><div><h3>建筑与城规学院新媒体部门 <small>部门成员</small></h3><p>参与学院新媒体内容运营与校园活动传播，负责从文案、排版到视觉素材制作的多项工作。</p><ul><li>独立完成 20＋篇公众号内容排版与 10＋篇原创文稿，关注信息结构、阅读节奏和视觉一致性。</li><li>参与活动海报与传播物料设计，并承担视频剪辑和内容包装，支持学院重点活动的线上传播。</li><li>在协作中积累内容策划、跨角色沟通和节点推进经验，能够独立完成任务并按期交付。</li></ul></div><time>2025.09 — 2026.06</time></article>
+              <article class="experience-card">
+                <div class="resource-preview">
+                  <div class="resource-cover">
+                    <img src="/assets/experience/campus.webp" width="680" height="400" loading="lazy" alt="" />
+                  </div>
+                  <h3>Campus Media</h3>
+                </div>
+                <p>Editorial Team Member</p>
+                <div class="experience-date">Sep 2025 – Jun 2026</div>
+                <button class="story-button" type="button" aria-haspopup="dialog" aria-controls="role-campus" aria-label="Campus Media details">
+                  Details
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+                </button>
+                <dialog class="resource-story experience-story" id="role-campus" lang="zh-CN" aria-labelledby="role-campus-title">
+                  <form method="dialog"><button aria-label="关闭详情" autofocus>×</button></form>
+                  <div class="experience-copy">
+                    <span>2025.09 — 2026.06</span>
+                    <h3 id="role-campus-title">建筑与城规学院新媒体部门</h3>
+                    <strong>部门成员</strong>
+                    <p>参与学院新媒体内容运营与校园活动传播，负责从文案、排版到视觉素材制作的多项工作。</p>
+                    <ul>
+                      <li>独立完成 20＋篇公众号内容排版与 10＋篇原创文稿，关注信息结构、阅读节奏和视觉一致性。</li>
+                      <li>参与活动海报与传播物料设计，并承担视频剪辑和内容包装，支持学院重点活动的线上传播。</li>
+                      <li>在协作中积累内容策划、跨角色沟通和节点推进经验，能够独立完成任务并按期交付。</li>
+                    </ul>
+                  </div>
+                </dialog>
+              </article>
             </div>
           </div>
         </section>
