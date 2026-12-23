@@ -2438,7 +2438,9 @@ html:has(.resource-story[open]) { overflow: hidden; }
 .skill-card > p { max-width: 18em; }
 .skill-card .resource-stats { gap: 7px; font-size: 12px; }
 .skill-card .resource-stats li { padding-inline: 9px; }
-:is(.skill-card, .experience-card) .resource-cover img { filter: drop-shadow(0 4px 3px #261c3d1c); }
+.skill-card .resource-cover { place-items: center; grid-template-rows: minmax(0, 1fr); }
+.skill-card .resource-cover img { width: auto; height: 78%; aspect-ratio: 1; }
+.experience-card .resource-cover img { filter: drop-shadow(0 4px 3px #261c3d1c); }
 .skill-action::after, .experience-card .story-button::after {
   content: "";
   position: absolute;
