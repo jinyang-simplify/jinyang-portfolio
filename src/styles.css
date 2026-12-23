@@ -1166,8 +1166,6 @@ body::before {
 
 .message-container { text-align: center; }
 
-.message-section .section-title { font-family: inherit; padding: 0; }
-
 .message-container > .section-title {
   position: relative;
   z-index: 4;
