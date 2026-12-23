@@ -129,44 +129,6 @@ document.addEventListener('keydown', event => {
 })
 
 const siteShell = document.querySelector('.site-shell')
-const resumeModal = document.querySelector('.resume-modal')
-const resumeCloseButton = resumeModal?.querySelector('.resume-close')
-const resumePage = resumeModal?.querySelector('.resume-page')
-let resumeReturnFocus = null
-
-const closeResumeModal = () => {
-  if (!resumeModal || resumeModal.hidden) return
-  resumeModal.hidden = true
-  document.body.classList.remove('resume-modal-open')
-  if (siteShell) siteShell.inert = false
-  resumeReturnFocus?.focus()
-}
-
-const openResumeModal = trigger => {
-  if (!resumeModal) return
-  resumeReturnFocus = trigger
-  nav?.classList.remove('is-open')
-  menuButton?.setAttribute('aria-expanded', 'false')
-  closeContactPopover()
-  resumeModal.hidden = false
-  document.body.classList.add('resume-modal-open')
-  if (siteShell) siteShell.inert = true
-  resumeCloseButton?.focus()
-}
-
-document.querySelectorAll('.resume-trigger').forEach(trigger => {
-  trigger.addEventListener('click', () => openResumeModal(trigger))
-})
-
-resumeModal?.querySelectorAll('[data-resume-close]').forEach(element => {
-  element.addEventListener('click', closeResumeModal)
-})
-
-resumePage?.addEventListener('contextmenu', event => event.preventDefault())
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeResumeModal()
-})
 
 const assetRoot = window.location.protocol === 'file:' ? './public/assets' : '/assets'
 
