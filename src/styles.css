@@ -656,7 +656,7 @@ body::before {
 :is(#resources, #skills, #experience, #projects) .section-title {
   display: grid;
   place-items: center;
-  width: min(560px, 100vw - 48px);
+  width: min(556px, 100vw - 48px);
   height: clamp(48px, 11vw, 73px);
   padding: 0 0 .05em;
   font-size: clamp(20px, 6.6vw, 44px);
