@@ -197,6 +197,7 @@ a{color:inherit}
 @media (max-width:760px){
   .split,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   .job{grid-template-columns:minmax(0,1fr);gap:8px}
+  .job h4 small{display:block;margin:4px 0 0}
   .paper-tools .tool span,.paper-tools kbd{display:none}
   .paper-bar{gap:4px;padding-right:8px}
   .paper-tab{padding:0 9px;gap:5px}
@@ -529,6 +530,13 @@ function aboutHTML(){
     <div class="stats">${[['200+','原创笔记'],['8675','小红书账号粉丝'],['21.6万','获赞与收藏'],['4 × 500','AI 设计垂类社群']].map((s,n)=>`<div class="stat reveal" style="--d:${n+5}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
     <section class="block reveal"><div class="eyebrow">Experience</div><h2>我的经历</h2>
       <div class="timeline">
+        <article class="job"><time>2026.10 — 2027.04（预计）</time><div><h4>Meshy（AI 3D 生成平台）<small>AI 产品经理实习生</small></h4><ul>
+          <li>负责 Meshy 客户端的 AI 3D 小游戏规划，让没有建模经验的玩家也能用一张照片或一句话生成角色，邀请好友联机。</li>
+          <li>独立规划首批 3 款小游戏和 5 款圣诞主题游戏，撰写 MVP 需求文档，设计角色定制、创建房间和邀请好友的流程。</li>
+          <li>根据概念图整理可复用的 3D 资产清单，先用白模验证玩法和空间布局，再用 Meshy 生成的模型替换白模，统一美术风格。</li>
+          <li>通过模型减面、贴图压缩和按需加载优化移动端 WebGL 性能，目标是手机端稳定运行在 30 FPS，4G 网络下 5 秒内可玩。</li>
+          <li>参与客户端 Skill 市场改版，梳理从浏览模板到输入内容、生成结果的流程，优化模板卡片的信息层级、分类入口和操作反馈。</li>
+        </ul></div></article>
         <article class="job"><time>2025.11 — 至今</time><div><h4>小红书 AI 账号运营<small>项目负责人</small></h4><ul>
           <li>面向建筑设计师、设计专业学生及 AI 工具使用者，负责用户分析、内容定位、选题策划、内容生产和数据复盘，独立推进账号从 0 到 1 的完整运营链路。</li>
           <li>累计发布原创笔记 200＋篇，多篇浏览量突破 10 万；账号粉丝增长至 8675、全网粉丝超 1 万，获赞与收藏合计 21.6 万。</li>
