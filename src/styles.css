@@ -2292,12 +2292,12 @@ body::before {
 }
 
 
-/* Shared project and skill cards */
+/* Shared project, game and skill cards */
 .nav a[href="#resources"] { white-space: nowrap; letter-spacing: 0; }
-:is(#resources, #skills) { padding-block: clamp(60px, 8vh, 100px); }
-:is(#resources, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background-color: var(--mint); }
+:is(#resources, #games, #skills) { padding-block: clamp(60px, 8vh, 100px); }
+:is(#resources, #games, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background-color: var(--mint); }
 
-:is(#resources, #skills) .container { width: min(1480px, 100% - 64px); }
+:is(#resources, #games, #skills) .container { width: min(1480px, 100% - 64px); }
 .resource-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2378,7 +2378,7 @@ body::before {
     font-size: 12px;
   }
 }
-:is(.story-button, .skill-action) {
+:is(.story-button, .skill-action, .game-action) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2395,8 +2395,8 @@ body::before {
 :is(.resource-card, .skill-card) :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 @media (hover: hover) {
   :is(.resource-card, .skill-card):hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px #41333335; }
-  .resource-preview:hover img + img { opacity: 1; }
-  :is(.story-button, .skill-action):hover { background: #fff4f8; border-color: var(--accent); }
+  :is(.resource-preview, .game-card):hover img + img { opacity: 1; }
+  :is(.story-button, .skill-action):hover, .game-card:hover .game-action { background: #fff4f8; border-color: var(--accent); }
 }
 html:has(.resource-story[open]) { overflow: hidden; }
 .resource-story {
@@ -2430,14 +2430,14 @@ html:has(.resource-story[open]) { overflow: hidden; }
 .resource-story footer p { margin: 6px 0; font-size: 14px; }
 .resource-story small { font-size: 12px; color: #706870; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.resource-card, .skill-card), .resource-cover img + img, :is(.story-button, .skill-action) { transition: none; }
+  :is(.resource-card, .skill-card), .resource-cover img + img, :is(.story-button, .skill-action, .game-action) { transition: none; }
   :is(.resource-card, .skill-card):hover { transform: none; }
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   .nav a { min-width: 80px; padding-inline: 10px; }
 }
 @media (max-width: 1259px) {
-  :is(#resources, #skills) .container { width: min(860px, 100% - 36px); }
+  :is(#resources, #games, #skills) .container { width: min(860px, 100% - 36px); }
   .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   :is(.resource-card, .skill-card) { padding: 22px; }
 }
@@ -2445,7 +2445,19 @@ html:has(.resource-story[open]) { overflow: hidden; }
   .resource-list { grid-template-columns: 1fr; }
   :is(.resource-list, .skill-grid) { max-width: 440px; margin-inline: auto; }
   :is(.resource-card, .skill-card) { padding: 18px; gap: 12px; border-radius: 24px; }
-  :is(.story-button, .skill-action) { min-height: 40px; }
+  :is(.story-button, .skill-action, .game-action) { min-height: 40px; }
+}
+
+/* Game cards use the same frame and controls as the Vibe Coding projects. */
+.game-list { grid-auto-rows: 1fr; }
+.game-card .resource-cover img { object-fit: cover; }
+.game-card h3 { font-size: clamp(17px, 7.6cqi, 21px); text-wrap: balance; }
+.game-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (min-width: 981px) {
+  .game-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  .game-list > :last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
 }
 
 .skill-grid {
