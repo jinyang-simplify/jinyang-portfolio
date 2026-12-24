@@ -500,7 +500,7 @@ body {
   background-image:
     linear-gradient(rgba(72,78,108,.105) 1px, transparent 1px),
     linear-gradient(90deg, rgba(72,78,108,.105) 1px, transparent 1px);
-  background-size: 30px 30px;
+  background-size: 24px 24px;
   background-attachment: fixed;
   overflow-x: hidden;
 }
