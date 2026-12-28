@@ -2298,9 +2298,10 @@ body::before {
 :is(#resources, #games, #skills) .section-title { margin-bottom: clamp(40px, 6vh, 64px); background-color: var(--mint); }
 
 :is(#resources, #games, #skills) .container { width: min(1480px, 100% - 64px); }
-.resource-list {
+.game-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 1.7vw, 28px);
 }
 :is(.resource-card, .skill-card) {
@@ -2438,29 +2439,27 @@ html:has(.resource-story[open]) { overflow: hidden; }
 }
 @media (max-width: 1259px) {
   :is(#resources, #games, #skills) .container { width: min(860px, 100% - 36px); }
-  .resource-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .game-list { gap: 24px; }
   :is(.resource-card, .skill-card) { padding: 22px; }
 }
 @media (max-width: 700px) {
-  .resource-list { grid-template-columns: 1fr; }
+  .game-list { grid-template-columns: 1fr; }
   :is(.resource-list, .skill-grid) { max-width: 440px; margin-inline: auto; }
   :is(.resource-card, .skill-card) { padding: 18px; gap: 12px; border-radius: 24px; }
   :is(.story-button, .skill-action, .game-action) { min-height: 40px; }
 }
 
 /* Game cards use the same frame and controls as the Vibe Coding projects. */
-.game-list { grid-auto-rows: 1fr; }
 .game-card .resource-cover img { object-fit: cover; }
 .game-card h3 { font-size: clamp(17px, 7.6cqi, 21px); text-wrap: balance; }
 .game-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-@media (min-width: 981px) {
-  .game-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (min-width: 701px) and (max-width: 980px) {
+  .game-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .game-list > :last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
 }
 
-.skill-grid {
+/* The five projects and five skills share column widths and centered wrap. */
+#resources .resource-list, .skill-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2468,10 +2467,10 @@ html:has(.resource-story[open]) { overflow: hidden; }
   --gap: clamp(18px, 1.7vw, 28px);
   --columns: 5;
 }
-.skill-card {
-  position: relative;
+#resources .resource-card, .skill-card {
   flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
 }
+.skill-card { position: relative; }
 .skill-card > p { max-width: 18em; }
 .skill-card .resource-stats { gap: 7px; font-size: 12px; }
 .skill-card .resource-stats li { padding-inline: 9px; }
@@ -2488,12 +2487,12 @@ html:has(.resource-story[open]) { overflow: hidden; }
   .skill-card:hover .resource-cover img { transform: scale(1.05) rotate(-3deg); }
 }
 @media (min-width: 981px) and (max-width: 1259px) {
-  #skills .container { width: min(1060px, 100% - 64px); }
-  .skill-grid { --columns: 3; --gap: 24px; }
+  :is(#resources, #skills) .container { width: min(1060px, 100% - 64px); }
+  #resources .resource-list, .skill-grid { --columns: 3; --gap: 24px; }
 }
 @media (min-width: 701px) and (max-width: 980px) {
-  .skill-grid { --columns: 2; --gap: 24px; }
+  #resources .resource-list, .skill-grid { --columns: 2; --gap: 24px; }
 }
 @media (max-width: 700px) {
-  .skill-grid { --columns: 1; --gap: 24px; }
+  #resources .resource-list, .skill-grid { --columns: 1; --gap: 24px; }
 }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>电子手帐</title>
+<link rel="icon" href="assets/brand.svg">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header class="top">
+  <div class="identity"><img src="assets/brand.svg" width="36" height="36" alt=""><button id="rename" title="给手帐取名"><span id="title">电子手帐</span><i data-icon="edit"></i></button></div>
+  <button id="saving" title="仅保存在此浏览器，建议定期导出手帐备份"><i data-icon="save"></i><span>正在准备</span></button>
+  <div class="actions">
+    <button data-action="undo" title="撤销 ⌘/Ctrl Z" aria-label="撤销"><i data-icon="undo"></i></button>
+    <button data-action="redo" title="重做 ⌘/Ctrl Shift Z" aria-label="重做"><i data-icon="redo"></i></button>
+    <span class="divider"></span>
+    <button data-action="layers" title="查看或调整本页图层" aria-label="图层"><i data-icon="layers"></i><span>图层</span></button>
+    <button data-action="volume" class="inspect" title="自由旋转整本手帐" aria-label="3D 旋转手帐" aria-haspopup="dialog" aria-controls="volume"><i data-icon="cube"></i><b>3D</b></button>
+    <button data-action="read" title="阅读模式" aria-label="阅读模式"><i data-icon="eye"></i><span>阅读</span></button>
+    <button id="export" class="primary" data-action="export" title="导出与备份"><i data-icon="download"></i><span>导出</span><i data-icon="down"></i></button>
+  </div>
+</header>
+<main id="desk">
+  <div id="viewport">
+    <div id="book" role="group">
+      <div class="backboard" aria-hidden="true"></div><div class="leaves"></div>
+      <canvas id="inserts" width="1" height="1" aria-hidden="true" hidden></canvas>
+      <div id="tabs"></div>
+      <div id="stage">
+        <canvas id="paper" width="2100" height="1380" aria-label="双页拼贴画布，点选物件，可拖动、编辑、缩放和旋转"></canvas>
+        <canvas id="collage" aria-hidden="true"></canvas>
+        <div id="selection" hidden><div class="stem"></div>
+          <button data-drag="rotate" title="旋转" aria-label="旋转"><i data-icon="rotate"></i></button>
+          <button data-drag="scale" class="tl" aria-label="调整大小"></button><button data-drag="scale" class="tr" aria-label="调整大小"></button>
+          <button data-drag="scale" class="bl" aria-label="调整大小"></button><button data-drag="scale" class="br" aria-label="调整大小"></button>
+        </div>
+        <textarea id="editor" spellcheck="false" aria-label="编辑文字，点击纸面完成" hidden></textarea>
+        <div id="dropHint" hidden>松开，贴到这里</div>
+      </div>
+    </div>
+  </div>
+  <button class="nav prev" data-action="prev" aria-label="上一页" title="上一页"><i data-icon="left"></i></button>
+  <button class="nav next" data-action="next" aria-label="下一页" title="下一页"><i data-icon="right"></i></button>
+  <button id="leafMode" data-action="leafMode" hidden>看双页</button>
+  <div id="context" class="float" hidden></div>
+  <aside id="drawer" class="float" hidden></aside>
+</main>
+<footer>
+  <button id="stockButton" data-action="palette" aria-label="封面调色" aria-expanded="false" aria-controls="drawer" title="封面调色"><i class="stock-chip" aria-hidden="true"></i><b><span>封面</span>调色</b></button>
+  <nav id="tools" aria-label="拼贴工具" class="float">
+    <button data-action="upload" title="添加本地图片，也可以直接拖入或粘贴"><i data-icon="image"></i>照片</button>
+    <button data-action="stickers" title="打开素材盒，按用途或来源挑选素材"><i data-icon="sticker"></i>素材</button>
+    <button data-action="tapes" title="和纸胶带"><i data-icon="tape"></i>胶带</button>
+    <button data-action="notes" title="添加便笺"><i data-icon="note"></i>便笺</button>
+    <button data-action="text" title="添加一段文字"><i data-icon="text"></i>文字</button>
+    <button data-action="draw" title="在书页上画画"><i data-icon="pen"></i>画笔</button>
+  </nav>
+  <div class="help-tools"><button data-action="help" aria-label="使用帮助" title="使用帮助"><i data-icon="help"></i></button></div>
+</footer>
+<dialog id="volume" aria-labelledby="volumeName">
+ <div class="volume-header">
+  <div class="volume-title"><i data-icon="cube"></i><strong id="volumeName">电子手帐</strong></div>
+  <div class="volume-pages">
+   <span id="vCounter" aria-live="polite"></span>
+  </div>
+  <button id="vExit" class="primary" title="退出 3D (Esc)"><i data-icon="edit"></i>返回编辑</button>
+ </div>
+ <div id="scene" tabindex="0" role="application" aria-label="立体手帐，拖动旋转。方向键旋转，Q 和 E 侧转，Home 复位，Esc 退出。">
+  <div id="vShadow"></div>
+ </div>
+   <button id="vPrev" aria-label="上一跨页" title="上一跨页 (Page Up)"><i data-icon="left"></i></button>
+   <button id="vNext" aria-label="下一跨页" title="下一跨页 (Page Down)"><i data-icon="right"></i></button>
+ <div class="volume-footer">
+  <div class="view-tools">
+   <button id="vBack"><i data-icon="flip"></i><span>翻到背面</span></button>
+  </div>
+  <div id="vGuide">拖动旋转 · 沿边缘拖动可侧转</div>
+  <div class="view-tools">
+   <button id="vReset" aria-label="重置视角" title="重置视角 (Home)"><i data-icon="compass"></i><span>重置视角</span></button>
+  </div>
+ </div>
+</dialog>
+<div id="readbar" hidden><button data-action="volume" class="float" title="自由旋转整本手帐"><i data-icon="cube"></i>3D</button><button data-action="read" class="float"><i data-icon="edit"></i>继续编辑</button></div>
+<div id="menu" class="float" hidden>
+  <button data-action="png"><i data-icon="image"></i><span id="pngLabel">导出当前跨页</span> <small>PNG</small></button>
+  <button data-action="backup"><i data-icon="save"></i>备份整本手帐 <small>JSON</small></button>
+  <button data-action="import"><i data-icon="folder"></i>打开手帐备份</button>
+</div>
+<input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif" multiple hidden>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<dialog id="photoLab" aria-labelledby="photoTitle">
+  <form method="dialog">
+    <header>
+      <h2 id="photoTitle">照片效果</h2>
+      <button value="cancel" aria-label="关闭照片编辑" title="关闭"><i data-icon="close"></i></button>
+    </header>
+    <div class="photo-body">
+      <div class="print-preview"><canvas id="proof" aria-label="照片效果预览"></canvas></div>
+      <div class="photo-controls">
+        <div class="photo-tabs" role="group" aria-label="调整项目">
+          <button type="button" data-mode="preset"><i data-icon="grid"></i>预设</button>
+          <button type="button" data-mode="frame"><i data-icon="frame"></i>边框</button>
+          <button type="button" data-mode="style"><i data-icon="style"></i>风格</button>
+        </div>
+        <div id="swatches" role="group" aria-label="选择效果"></div>
+        <div class="photo-adjust">
+          <button type="button" id="removeFrame" hidden>移除边框</button>
+          <div id="strengthRow">
+            <select id="patternSize" aria-label="纹理大小" hidden></select>
+            <label for="strength">强度</label><input type="range" id="strength" min="0" max="100" step="1" value="100"><output for="strength">100%</output>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-footer">
+      <button type="button" id="revertPhoto"><i data-icon="undo"></i>重置</button>
+      <button value="cancel">取消</button>
+      <button class="primary" id="applyPhoto" value="apply">应用</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="modal"><form method="dialog">
+ <h2></h2><div id="dialogContent"></div><input id="entry" maxlength="28" placeholder="电子手帐" hidden>
+ <div class="confirm"><button value="cancel">取消</button><button class="primary" id="ok" value="ok">完成</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="loading">翻开手帐…</div>
+<script src="icons.js"></script>
+<script src="prints.js"></script>
+<script src="art.js"></script>
+<script src="trip-layouts.js"></script>
+<script src="trip.js"></script>
+<script src="vendor/three.js"></script>
+<script src="folder.js"></script>
+<script src="turn.js"></script>
+<script src="volume.js"></script>
+<script src="book.js"></script>
+</body></html>
