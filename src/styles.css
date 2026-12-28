@@ -2378,6 +2378,11 @@ body::before {
     gap: 6px;
     font-size: 12px;
   }
+  .resource-card .resource-stats li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 3px);
+  }
 }
 :is(.story-button, .skill-action, .game-action) {
   display: inline-flex;
