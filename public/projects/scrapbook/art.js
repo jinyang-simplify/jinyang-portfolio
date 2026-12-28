@@ -135,59 +135,6 @@ const Art = (() => {
       align,
     });
   }
-  function seed() {
-    return {
-      version: 1,
-      title: defaultTitle,
-      index: 0,
-      media: {},
-      pages: [
-        {
-          id: uid(),
-          paper: 'plain',
-          items: [
-            lettering('06 / 08    SAT.', 99, 62, 260, 21, 'mono', 0, '#686d53'),
-            item('sun', 310, 54, 45, 45, 0),
-            item('stroke', 94, 176, 249, 18, -2, { color: '#bac18b' }),
-            lettering('林间拾光', 87, 92, 417, 65, 'title', -1, '#283d32'),
-            lettering('a walk in the woods', 363, 143, 283, 29, 'pen', -5, '#72694e'),
-            picture('forest', 92, 252, 508, -4, 'instant'),
-            picture('clip', -86, 388, 164, -4),
-            item('tape', 227, 227, 212, 55, -10, { variant: 0 }),
-            lettering('June light,  10:26 am', 174, 610, 312, 31, 'pen', -4, '#4a5145', 'center'),
-            picture('fern', 490, 470, 119, 11),
-            item('tape', 490, 654, 111, 34, 15, { variant: 1 }),
-            lettering(
-              '走进林子，脚步也慢了下来。\n把漏过树叶的光，夹进这一页。',
-              99,
-              722,
-              506,
-              29,
-              'pen',
-              -1,
-              '#39483d',
-            ),
-            item('label', 773, 79, 245, 112, -4),
-            picture('stamp', 1164, 65, 137, 8),
-            item('post', 1048, 80, 213, 120, -8),
-            picture('daisy', 868, 211, 387, 12),
-            item('tape', 916, 712, 208, 48, -14, { variant: 1 }),
-            lettering('Oxeye daisy', 1110, 757, 235, 38, 'pen', -6, '#494e3e'),
-            lettering('Leucanthemum vulgare', 1107, 812, 235, 19, 'serif', -5, '#685f4d'),
-            item('note', 757, 490, 267, 175, -7, {
-              text: '小径拐弯处，\n捡到白色的夏天。',
-              font: 'pen',
-              size: 23,
-              color: '#455247',
-              bg: 0,
-            }),
-            item('tape', 817, 473, 115, 32, 3, { variant: 2 }),
-          ],
-        },
-        { id: uid(), paper: 'plain', items: [] },
-      ],
-    };
-  }
   function shadow(c, y = 4, blur = 8, ink = 'rgba(55,41,18,.25)') {
     const s = c.getTransform().a || 1;
     c.shadowColor = ink;
@@ -625,7 +572,6 @@ const Art = (() => {
   }
   return {
     defaultTitle,
-    seed,
     draw,
     render,
     bounds,

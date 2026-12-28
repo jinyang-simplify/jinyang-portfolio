@@ -51,7 +51,7 @@
   const undo = [],
     redo = [],
     clone = (v) => JSON.parse(JSON.stringify(v)),
-    backupKey = 'fieldnotes-collage-v1.4';
+    backupKey = 'digital-scrapbook-20261226-v1';
   let leaf = 0,
     overview = false;
   const portrait = () => innerWidth <= 760 && innerHeight / innerWidth > 1.34;
@@ -138,7 +138,7 @@
       op.onerror = op.onblocked = () => reject(op.error);
     });
   }
-  function storage(value, previous) {
+  function storage(value) {
     if (!db) {
       if (value) localStorage.setItem(backupKey, JSON.stringify(value));
       else return JSON.parse(localStorage.getItem(backupKey) || 'null');
@@ -147,7 +147,6 @@
     return new Promise((resolve, reject) => {
       const tx = db.transaction('journal', value ? 'readwrite' : 'readonly'),
         store = tx.objectStore('journal');
-      if (previous) store.put(previous, 'before-june-trip');
       const op = value ? store.put(value, 'current') : store.get('current');
       tx.oncomplete = () => resolve(op.result);
       tx.onerror = tx.onabort = () => reject(tx.error);
@@ -159,7 +158,7 @@
       for (const it of p.items) if (it.key && doc.media[it.key]) media[it.key] = doc.media[it.key];
     return { ...doc, media };
   }
-  async function save(previous) {
+  async function save() {
     revision++;
     status('保存中');
     if (writing) return;
@@ -167,8 +166,7 @@
     try {
       while (stored < revision) {
         const rev = revision;
-        await storage(snapshot(), previous);
-        previous = null;
+        await storage(snapshot());
         stored = rev;
       }
       status('已存本机');
@@ -2232,12 +2230,12 @@
       console.warn(e);
       failed = true;
     }
-    const previous = doc && !doc.juneTrip ? state() : null;
-    if (!doc) {
-      doc = { ...Art.seed(), cover: { ...Folder.fresh(), stock: 'gray' }, back: Folder.freshBack('gray') };
+    // On the first visit, open the published cover. Later visits resume local edits.
+    const firstVisit = !doc;
+    if (firstVisit) {
+      doc = newScrapbook();
+      await hydrate(doc);
     }
-    const installed = Trip.install(doc);
-    if (previous) undo.push({ ...previous, juneTrip: true });
     ready = true;
     layout();
     refresh();
@@ -2245,9 +2243,8 @@
     if (failed) {
       status('请备份', true);
       toast('没有读到本机记录，请在「导出」中打开备份或备份本次创作。', 6000);
-    } else if (installed || $('#saving span').textContent !== '已存本机') {
-      save(previous);
-      if (previous) toast('已加入三页拼贴，原有内容已保留。可撤销。', 3200);
+    } else if (firstVisit) {
+      save();
     }
   }
   start().catch((e) => {
